@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>E-Learning IC - ระบบบทเรียนออนไลน์สำหรับงาน IC</title>
+<title>E-Learning Pharmacy - ระบบบทเรียนออนไลน์อัจฉริยะ</title>
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -242,11 +242,11 @@ color: #ffffff !important;
 <div id="authCard" class="max-w-md w-full bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 animate__animated animate__fadeInUp">
 <div class="text-center mb-6">
 <div id="authLogoBox" class="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-slate-700 text-emerald-700 flex items-center justify-center mx-auto mb-3 shadow-inner overflow-hidden">
-<i id="authLogoIcon" class="fa-solid fa-shield-virus text-3xl"></i>
+<i id="authLogoIcon" class="fa-solid fa-capsules text-3xl"></i>
 <img id="authLogoImg" src="" class="hidden w-full h-full object-cover" alt="Logo">
 </div>
-<h1 id="authMainTitle" class="text-2xl font-extrabold text-emerald-800 dark:text-emerald-400">E-Learning IC</h1>
-<p id="authSubTitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">ระบบบทเรียนออนไลน์สำหรับงาน IC — เข้าสู่ระบบเพื่อเริ่มการเรียนรู้</p>
+<h1 id="authMainTitle" class="text-2xl font-extrabold text-emerald-800 dark:text-emerald-400">E-Learning Pharmacy</h1>
+<p id="authSubTitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">เข้าสู่ระบบเพื่อเริ่มการเรียนรู้</p>
 </div>
 
 <!-- VIEW A: LOGIN FORM -->
@@ -318,8 +318,7 @@ color: #ffffff !important;
 <select id="regDepartment" required class="w-full px-3 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900"></select>
 </div>
 <div>
-<div>
-<label class="font-semibold block mb-1 text-emerald-700 dark:text-emerald-300">ตำแหน่ง / สายวิชาชีพ (เลือกเพื่อแยกบทเรียนและข้อสอบ IC) *</label>
+<label class="font-semibold block mb-1 text-emerald-700 dark:text-emerald-300">สายวิชาชีพ (เลือกได้เพียงครั้งเดียวตอนสมัคร) *</label>
 <select id="regProfession" required class="w-full px-3 py-2 rounded-xl border border-emerald-200 dark:border-slate-700 dark:bg-slate-900 font-semibold"></select>
 </div>
 <div class="p-3 rounded-2xl bg-emerald-50/70 dark:bg-slate-700/50 space-y-2 border border-emerald-100 dark:border-slate-600">
@@ -348,12 +347,12 @@ color: #ffffff !important;
 <i class="fa-solid fa-bars text-lg"></i>
 </button>
 <div id="navBrandLogoBox" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-900 to-emerald-500 text-white flex items-center justify-center shadow overflow-hidden">
-<i id="navBrandLogoIcon" class="fa-solid fa-shield-virus"></i>
+<i id="navBrandLogoIcon" class="fa-solid fa-capsules"></i>
 <img id="navBrandLogoImg" src="" class="hidden w-full h-full object-cover" alt="Brand">
 </div>
 <div>
-<div id="navBrandTitle" class="font-bold text-emerald-900 dark:text-white leading-tight">E-Learning IC</div>
-<div id="navBrandSub" class="text-[11px] text-slate-500 dark:text-slate-400">Infection Control Digital Training Platform</div>
+<div id="navBrandTitle" class="font-bold text-emerald-900 dark:text-white leading-tight">E-Learning Pharmacy</div>
+<div id="navBrandSub" class="text-[11px] text-slate-500 dark:text-slate-400">Hospital Digital Training Platform</div>
 </div>
 </div>
 
@@ -611,12 +610,12 @@ color: #ffffff !important;
 <div id="quizModal" class="hidden fixed inset-0 z-50 bg-slate-900/60 backdrop-blur-sm flex items-center justify-center p-4">
 <div class="bg-white dark:bg-slate-800 rounded-3xl max-w-2xl w-full p-6 shadow-2xl max-h-[92vh] overflow-y-auto">
 <div class="flex justify-between items-center pb-3 border-b border-slate-100 dark:border-slate-700 mb-4">
-<h3 id="quizModalHeading" class="font-bold text-lg text-blue-900 dark:text-white"><i class="fa-solid fa-circle-question mr-2"></i>สร้าง / แก้ไขข้อสอบ IC (ก่อนเรียน / หลังเรียน)</h3>
+<h3 id="quizModalHeading" class="font-bold text-lg text-blue-900 dark:text-white"><i class="fa-solid fa-circle-question mr-2"></i>สร้าง / แก้ไขข้อสอบ (ก่อนเรียน / หลังเรียน)</h3>
 <button onclick="closeModal('quizModal')" class="text-slate-400 hover:text-slate-600"><i class="fa-solid fa-xmark text-xl"></i></button>
 </div>
 <form id="quizFormModal" class="space-y-3 text-sm">
 <input type="hidden" id="fmQuizId">
-<div class="grid grid-cols-2 sm:grid-cols-4 gap-2">
+<div class="grid grid-cols-3 gap-2">
 <div>
 <label class="font-semibold block mb-1 text-xs">รายวิชา *</label>
 <select id="fmQuizCourseId" required class="w-full px-3 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900 text-xs"></select>
@@ -627,10 +626,6 @@ color: #ffffff !important;
 <option value="POST">ข้อสอบหลังเรียน (Post-test)</option>
 <option value="PRE">ข้อสอบก่อนเรียน (Pre-test)</option>
 </select>
-</div>
-<div>
-<label class="font-semibold block mb-1 text-xs">กลุ่มวิชาชีพของข้อสอบ *</label>
-<select id="fmQuizProfession" class="w-full px-3 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900 text-xs font-semibold"></select>
 </div>
 <div>
 <label class="font-semibold block mb-1 text-xs">รูปแบบโจทย์ *</label>
@@ -1023,25 +1018,17 @@ return url;
 
 const initialDatabase = {
 HospitalDepartments: [
-"งานป้องกันและควบคุมการติดเชื้อในโรงพยาบาล (IC)",
-"กลุ่มงานอายุรกรรม / แพทย์",
+"กลุ่มงานเภสัชกรรม",
 "กลุ่มงานการพยาบาล",
 "แผนกผู้ป่วยนอก (OPD)",
 "แผนกผู้ป่วยใน (IPD)",
-"งานบริการกลางและจ่ายกลาง (CSSD)",
-"งานอาคารสถานที่ / แม่บ้าน"
 ],
 Professions: [
-"แพทย์ (Physician)",
-"พยาบาล (Nurse)",
-"ผู้ช่วยเหลือคนไข้ (Nurse Aid / NA)",
-"แม่บ้าน / พนักงานทำความสะอาด (Housekeeping)",
-"พนักงานเปล / เคลื่อนย้ายผู้ป่วย",
 "เภสัชกร (Pharmacist)",
-"นักเทคนิคการแพทย์ / เจ้าหน้าที่ห้องปฏิบัติการ"
+"พยาบาลวิชาชีพ (Nurse)",
 ],
 Users: [
-{ UserID: "admin", FullName: "ผู้ดูแลระบบงาน IC (Admin)", Email: "penpharmacypp@gmail.com", TelegramChatId: "", Role: "Admin", Department: "งานป้องกันและควบคุมการติดเชื้อในโรงพยาบาล (IC)", Profession: "ALL", SecQuestion: "โรงพยาบาลแรกที่คุณเริ่มปฏิบัติงานคือที่ใด?", SecAnswer: "admin", ProfileImage: "https://ui-avatars.com/api/?name=IC+Admin&background=15803d&color=fff", Status: "Active", LastLogin: "-" }
+{ UserID: "admin", FullName: "ผู้ดูแลระบบ (Admin)", Email: "penpharmacypp@gmail.com", TelegramChatId: "", Role: "Admin", Department: "กลุ่มงานเภสัชกรรม", Profession: "ALL", SecQuestion: "โรงพยาบาลแรกที่คุณเริ่มปฏิบัติงานคือที่ใด?", SecAnswer: "admin", ProfileImage: "https://ui-avatars.com/api/?name=Admin&background=15803d&color=fff", Status: "Active", LastLogin: "-" }
 ],
 Courses: [],
 Lessons: [],
@@ -1050,14 +1037,14 @@ Quiz: [],
 Scores: [],
 Certificates: [],
 Notifications: [
-{ NotificationID: "NTF001", UserID: "ALL", Message: "🛡️ ยินดีต้อนรับสู่ระบบ E-Learning IC — บทเรียนออนไลน์สำหรับงาน IC แยกตามตำแหน่งวิชาชีพ", Type: "System", Status: "Unread", CreateDate: "19/12/2569 08:00" }
+{ NotificationID: "NTF001", UserID: "ALL", Message: "📢 ยินดีต้อนรับสู่ระบบ E-Learning Pharmacy โรงพยาบาล", Type: "System", Status: "Unread", CreateDate: "26/10/2569 08:00" }
 ],
 SiteThemeSettings: {
 fontFamily: "'Noto Sans Thai', sans-serif",
 fontScale: "100%",
 cardRadius: "1.5rem",
-authMainTitle: "E-Learning IC",
-authSubTitle: "ระบบบทเรียนออนไลน์สำหรับงาน IC — เข้าสู่ระบบเพื่อเริ่มการเรียนรู้",
+authMainTitle: "E-Learning Pharmacy",
+authSubTitle: "เข้าสู่ระบบเพื่อเริ่มการเรียนรู้",
 lblLoginIdentity: "ชื่อผู้ใช้ หรือ อีเมล",
 lblLoginPassword: "รหัสผ่าน",
 txtBtnLogin: "เข้าสู่ระบบ",
@@ -1068,11 +1055,11 @@ authBgVia: "#d9f99d",
 authBgTo: "#fef08a",
 authBgImage: "",
 authBtnColor: "#16a34a",
-authLogoIcon: "fa-shield-virus",
+authLogoIcon: "fa-capsules",
 authLogoImage: "",
-navBrandTitle: "E-Learning IC",
-navBrandSub: "Infection Control Digital Training Platform",
-navBrandLogoIcon: "fa-shield-virus",
+navBrandTitle: "E-Learning Pharmacy",
+navBrandSub: "Hospital Digital Training Platform",
+navBrandLogoIcon: "fa-capsules",
 navBrandLogoImage: "",
 appBgColor: "#f8fafc",
 appBgImage: "",
@@ -2633,11 +2620,6 @@ const profSel = document.getElementById('regProfession');
 if (profSel) {
 profSel.innerHTML = (db.Professions || []).map(p => `<option value="${sanitizeHTML(p)}">${sanitizeHTML(p)}</option>`).join('');
 }
-const qProfSel = document.getElementById('fmQuizProfession');
-if (qProfSel) {
-qProfSel.innerHTML = `<option value="ALL">ทุกตำแหน่งวิชาชีพ (ALL)</option>` +
-(db.Professions || []).map(p => `<option value="${sanitizeHTML(p)}">${sanitizeHTML(p)}</option>`).join('');
-}
 }
 
 function switchAuthView(view) {
@@ -3493,12 +3475,6 @@ function matchesTargetProfessions(targetList, userProf) {
 if (!userProf || userProf === 'ALL') return true;
 const arr = Array.isArray(targetList) ? targetList : (targetList ? [targetList] : ['ALL']);
 return arr.includes('ALL') || arr.includes(userProf);
-}
-
-function matchesQuizProfession(quizItem, userProf) {
-if (!userProf || userProf === 'ALL') return true;
-const qProf = String(quizItem?.Profession || 'ALL').trim();
-return !qProf || qProf === 'ALL' || qProf === userProf;
 }
 
 // ==================== VIEW 1: DASHBOARD & STUDIO ====================
@@ -5233,11 +5209,7 @@ return;
 }
 }
 
-const rawQuestions = db.Quiz.filter(q =>
-q.CourseID === courseId &&
-(stage === 'PRE' ? q.Stage === 'PRE' : (q.Stage === 'POST' || !q.Stage)) &&
-(isAdmin() || matchesQuizProfession(q, userProf))
-);
+const rawQuestions = db.Quiz.filter(q => q.CourseID === courseId && (stage === 'PRE' ? q.Stage === 'PRE' : (q.Stage === 'POST' || !q.Stage)));
 if (!rawQuestions.length) {
 Swal.fire('ยังไม่มีข้อสอบ', `รายวิชานี้ยังไม่มีชุดข้อสอบ${stage === 'PRE' ? 'ก่อนเรียน' : 'หลังเรียน'}ในระบบ`, 'info');
 return;
@@ -6871,7 +6843,6 @@ document.getElementById('fmQuizId').value = '';
 quizExtraMediaDraft = [];
 singleQuizChoiceExtras = { A: [], B: [], C: [], D: [] };
 document.getElementById('fmQuizCourseId').innerHTML = db.Courses.map(c => `<option value="${c.CourseID}">${sanitizeHTML(c.CourseName)}</option>`).join('');
-populateRegisterDropdowns();
 document.querySelectorAll('.multiCorrect').forEach(cb => cb.checked = false);
 ['fmQuizImagePreview', 'fmChoiceAImgPrev', 'fmChoiceBImgPrev', 'fmChoiceCImgPrev', 'fmChoiceDImgPrev'].forEach(pid => {
 const el = document.getElementById(pid);
@@ -6889,9 +6860,6 @@ if (q) {
 document.getElementById('fmQuizId').value = q.QuizID;
 document.getElementById('fmQuizCourseId').value = q.CourseID;
 document.getElementById('fmQuizStage').value = q.Stage || 'POST';
-if (document.getElementById('fmQuizProfession')) {
-document.getElementById('fmQuizProfession').value = q.Profession || 'ALL';
-}
 document.getElementById('fmQuizType').value = q.Type || 'MCQ';
 document.getElementById('fmQuizQuestion').value = q.Question || '';
 document.getElementById('fmQuizImage').value = q.ImageURL || '';
@@ -6967,7 +6935,6 @@ const quizPayload = {
 QuizID: editId || ('QZ' + Date.now()),
 CourseID: v('fmQuizCourseId'),
 Stage: v('fmQuizStage'),
-Profession: document.getElementById('fmQuizProfession')?.value || 'ALL',
 Type: type,
 Question: v('fmQuizQuestion'),
 ImageURL: v('fmQuizImage'),
@@ -7080,10 +7047,6 @@ return `
 <select class="bq-stage px-2 py-1 rounded-lg border bg-white font-bold text-blue-800">
 <option value="PRE" ${q.Stage === 'PRE' ? 'selected' : ''}>ก่อนเรียน (Pre-test)</option>
 <option value="POST" ${(q.Stage || 'POST') === 'POST' ? 'selected' : ''}>หลังเรียน (Post-test)</option>
-</select>
-<select class="bq-prof px-2 py-1 rounded-lg border bg-white font-semibold text-emerald-800">
-<option value="ALL" ${(!q.Profession || q.Profession === 'ALL') ? 'selected' : ''}>ทุกวิชาชีพ (ALL)</option>
-${(db.Professions || []).map(p => `<option value="${sanitizeHTML(p)}" ${q.Profession === p ? 'selected' : ''}>${sanitizeHTML(p)}</option>`).join('')}
 </select>
 <select onchange="onBulkQuizTypeChange(${realIdx}, this.value, '${stageFilter}')" class="bq-type px-2 py-1 rounded-lg border bg-white">
 <option value="MCQ" ${t === 'MCQ' ? 'selected' : ''}>ปรนัย (เลือกตอบเดียว)</option>
@@ -7268,7 +7231,6 @@ const idx = Number(card.dataset.idx);
 const item = bulkQuizDraftList[idx];
 if (!item) return;
 item.Stage = card.querySelector('.bq-stage')?.value || 'POST';
-item.Profession = card.querySelector('.bq-prof')?.value || 'ALL';
 item.Type = card.querySelector('.bq-type')?.value || 'MCQ';
 item.Score = Number(card.querySelector('.bq-score')?.value) || 10;
 item.Question = card.querySelector('.bq-question')?.value || '';
@@ -7301,7 +7263,6 @@ bulkQuizDraftList.push({
 QuizID: 'QZ' + Date.now() + Math.floor(Math.random() * 100),
 CourseID: bulkQuizCourseId,
 Stage: defaultStage || 'POST',
-Profession: 'ALL',
 Type: 'MCQ',
 Question: '',
 ImageURL: '',
