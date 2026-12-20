@@ -1050,11 +1050,11 @@ lblLoginPassword: "รหัสผ่าน",
 txtBtnLogin: "เข้าสู่ระบบ",
 txtNoAccountPrompt: "ยังไม่มีบัญชีผู้ใช้งาน?",
 txtRegisterLinkLabel: "ลงทะเบียนสมาชิกใหม่",
-authBgFrom: "#86efac",
-authBgVia: "#d9f99d",
-authBgTo: "#fef08a",
+authBgFrom: "#f9a8d4",
+authBgVia: "#d8b4fe",
+authBgTo: "#fdf4ff",
 authBgImage: "",
-authBtnColor: "#16a34a",
+authBtnColor: "#db2777",
 authLogoIcon: "fa-capsules",
 authLogoImage: "",
 navBrandTitle: "E-Learning Pharmacy",
@@ -2557,8 +2557,8 @@ const sbFooterTitle = document.getElementById('sidebarFooterTitle');
 if (sbFooterTitle) {
 sbFooterTitle.innerHTML = `<i class="fa-solid fa-envelope-circle-check text-sky-300 mr-1"></i> ${sanitizeHTML(t.sidebarFooterTitle || 'Email & Supabase')}`;
 }
-
 const accentColor = t.authBtnColor || '#15803d';
+if (authScreen) authScreen.style.setProperty('--auth-accent', accentColor);
 const btnLogin = document.getElementById('btnLoginSubmit');
 if (btnLogin) {
 btnLogin.style.backgroundColor = accentColor;
@@ -10485,5 +10485,118 @@ renderBulkQuizEditorView(stageFilter);
 showNonBlockingToast('นำข้อสอบออกแล้ว (กดปุ่มบันทึกเพื่อยืนยันข้ามเครื่อง)', 'info');
 };
 </script>
+  <!-- ================= LOGIN GLASSMORPHISM : ชมพู-ม่วง-ขาว + เชื้อโรคน่ารักลอยได้ =================
+     วางบล็อกนี้ทั้งก้อนไว้ "ก่อนแท็ก </body>" ของ index.html (ต่อท้าย <script> เดิมได้เลย) -->
+<style id="authGlassStyles">
+#authScreen{position:relative;overflow:hidden;background-image:linear-gradient(135deg,#f9a8d4 0%,#d8b4fe 52%,#fdf4ff 100%)}
+#authScreen::before,#authScreen::after{content:"";position:absolute;border-radius:50%;filter:blur(50px);pointer-events:none;z-index:0;animation:authGlow 20s ease-in-out infinite alternate}
+#authScreen::before{width:46vmax;height:46vmax;left:-12vmax;top:-14vmax;background:radial-gradient(circle,#fff 0%,rgba(255,255,255,0) 65%);opacity:.8}
+#authScreen::after{width:50vmax;height:50vmax;right:-16vmax;bottom:-18vmax;background:radial-gradient(circle,#a855f7 0%,rgba(168,85,247,0) 65%);opacity:.55;animation-duration:26s}
+@keyframes authGlow{to{transform:translate3d(4vmax,3vmax,0) scale(1.12)}}
+
+/* ชั้นเชื้อโรค */
+#germLayer{position:absolute;inset:0;z-index:1;pointer-events:none;overflow:hidden}
+.germ{position:absolute;left:var(--l);top:var(--t);width:calc(var(--s)*var(--k,1)*1px);aspect-ratio:1;animation:germDrift var(--dur) ease-in-out var(--delay) infinite alternate;will-change:transform}
+.germ svg{width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 12px rgba(126,34,206,.28));animation:germBreathe var(--br) ease-in-out infinite}
+@keyframes germDrift{
+  0%{transform:translate3d(0,0,0) rotate(calc(var(--r)*-1))}
+  50%{transform:translate3d(calc(var(--dx)*.5),calc(var(--dy)*-1),0) rotate(var(--r))}
+  100%{transform:translate3d(var(--dx),calc(var(--dy)*.4),0) rotate(calc(var(--r)*-.5))}}
+@keyframes germBreathe{0%,100%{transform:scale(1,1)}50%{transform:scale(1.06,.95)}}
+@media(max-width:640px){.germ{--k:.68}}
+@media(prefers-reduced-motion:reduce){.germ,.germ svg,#authScreen::before,#authScreen::after{animation:none}}
+
+/* การ์ดกระจกใส */
+#authCard{position:relative;z-index:2;
+  background:linear-gradient(135deg,rgba(255,255,255,.6),rgba(255,255,255,.28)) !important;
+  -webkit-backdrop-filter:blur(22px) saturate(1.6);backdrop-filter:blur(22px) saturate(1.6);
+  border:1px solid rgba(255,255,255,.75);
+  box-shadow:0 24px 60px rgba(168,85,247,.28),inset 0 1px 0 rgba(255,255,255,.85) !important}
+@supports not ((backdrop-filter:blur(1px)) or (-webkit-backdrop-filter:blur(1px))){#authCard{background:rgba(255,255,255,.9) !important}}
+#authCard *{--tw-ring-color:rgba(217,70,239,.5) !important}
+#authCard input:not([type=checkbox]):not(.bg-transparent),#authCard select{background:rgba(255,255,255,.58) !important;border:1px solid rgba(255,255,255,.9) !important;color:#3b1d5a !important}
+#authCard .flex.rounded-xl.border{background:rgba(255,255,255,.58) !important;border:1px solid rgba(255,255,255,.9) !important}
+#authCard input.bg-transparent{color:#3b1d5a}
+#authCard ::placeholder{color:#9b7bb8 !important}
+#authCard [class*="border-slate"]{border-color:rgba(255,255,255,.75)}
+#authCard [class*="text-emerald"]{color:#a21caf}
+#authCard [class*="bg-emerald-50"]:not(#authLogoBox){background:rgba(255,255,255,.38) !important;border-color:rgba(255,255,255,.75) !important}
+#btnLoginSubmit,#authCard button[class*="bg-emerald-600"]{background-image:linear-gradient(135deg,var(--auth-accent,#db2777),#7c3aed);border:0;transition:filter .2s,transform .2s}
+#btnLoginSubmit:hover,#authCard button[class*="bg-emerald-600"]:hover{filter:brightness(1.08)}
+#btnLoginSubmit:active{transform:scale(.985)}
+
+/* โหมดมืด */
+html.dark #authCard{background:linear-gradient(135deg,rgba(60,20,100,.6),rgba(30,14,60,.45)) !important;border-color:rgba(255,255,255,.2)}
+html.dark #authCard input:not([type=checkbox]):not(.bg-transparent),html.dark #authCard select,html.dark #authCard .flex.rounded-xl.border{background:rgba(255,255,255,.1) !important;border-color:rgba(255,255,255,.25) !important;color:#fff !important}
+html.dark #authCard input.bg-transparent{color:#fff}
+html.dark #authCard ::placeholder{color:#c4a6e0 !important}
+html.dark #authCard [class*="text-emerald"]{color:#f0abfc}
+</style>
+
+<script>
+/* เชื้อโรค SVG 10 แบบ วาดด้วยโค้ด -> ใส่ชั้น #germLayer หลังฉากหน้า Login */
+(function () {
+  const screen = document.getElementById('authScreen');
+  if (!screen || document.getElementById('germLayer')) return;
+  const INK = '#3b1d5a';
+
+  const star = (n, cx, cy, ro, ri, rot) => Array.from({ length: n * 2 }, (_, i) => {
+    const a = (Math.PI * i) / n + (rot * Math.PI) / 180, r = i % 2 ? ri : ro;
+    return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+  }).join(' ');
+
+  const face = (x, y, k = 1, mood = 'smile') => {
+    const eyes = mood === 'happy'
+      ? `<path d="M-13 -1Q-9.5 -7 -6 -1M6 -1Q9.5 -7 13 -1" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+      : `<ellipse cx="-9" cy="-2" rx="3.4" ry="4.2" fill="${INK}"/><ellipse cx="9" cy="-2" rx="3.4" ry="4.2" fill="${INK}"/><circle cx="-8" cy="-3.7" r="1.2" fill="#fff"/><circle cx="10" cy="-3.7" r="1.2" fill="#fff"/>`;
+    const mouth = mood === 'happy'
+      ? `<path d="M-5 5Q0 14 5 5Z" fill="${INK}"/>`
+      : `<path d="M-4 5Q0 10 4 5" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+    return `<g transform="translate(${x} ${y}) scale(${k})">${eyes}<ellipse cx="-15" cy="5" rx="4" ry="2.6" fill="#ff7eb6" opacity=".7"/><ellipse cx="15" cy="5" rx="4" ry="2.6" fill="#ff7eb6" opacity=".7"/>${mouth}</g>`;
+  };
+  const shine = (x, y, rx, ry, rot = -30) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".45" transform="rotate(${rot} ${x} ${y})"/>`;
+
+  const GERMS = [
+    // 1 ก้อนหนามชมพู
+    () => { const c = '#ff5aa5'; return `<polygon points="${star(16, 50, 50, 45, 31, 0)}" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="50" r="30" fill="${c}"/>${shine(38, 36, 9, 5)}<circle cx="68" cy="64" r="3" fill="#ff9ccb"/><circle cx="30" cy="67" r="2.4" fill="#ff9ccb"/>${face(50, 52)}`; },
+    // 2 แบคทีเรียแคปซูลม่วง
+    () => `<g transform="rotate(-22 50 50)"><rect x="10" y="30" width="80" height="40" rx="20" fill="#9b6bff"/><circle cx="24" cy="40" r="3.4" fill="#c4a6ff"/><circle cx="76" cy="62" r="3" fill="#c4a6ff"/><circle cx="72" cy="38" r="2.2" fill="#c4a6ff"/>${shine(32, 38, 10, 4, 0)}${face(52, 51, .95, 'happy')}</g>`,
+    // 3 ก้อนเจลลี่มิ้นต์
+    () => `<path d="M50 12C70 10 88 28 86 49C84 71 68 89 48 87C28 85 11 69 15 48C17 29 31 14 50 12Z" fill="#26d9b0"/>${shine(34, 30, 10, 5)}<circle cx="72" cy="70" r="3.4" fill="#8ff0d8"/><circle cx="26" cy="66" r="2.6" fill="#8ff0d8"/>${face(50, 52)}`,
+    // 4 ไวรัสหัวกลมส้ม (ก้านลูกอม)
+    () => { const c = '#ff9a3c'; let s = ''; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, x1 = 50 + 25 * Math.cos(a), y1 = 50 + 25 * Math.sin(a), x2 = 50 + 36 * Math.cos(a), y2 = 50 + 36 * Math.sin(a), x3 = 50 + 41 * Math.cos(a), y3 = 50 + 41 * Math.sin(a); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${x3.toFixed(1)}" cy="${y3.toFixed(1)}" r="6.5" fill="#ffc36b"/>`; } return `${s}<circle cx="50" cy="50" r="27" fill="${c}"/>${shine(39, 38, 8, 4)}${face(50, 52, .92, 'happy')}`; },
+    // 5 หกเหลี่ยมฟ้า มีหนวด
+    () => { const c = '#38bdf8'; return `<path d="M40 20Q36 8 28 9M60 20Q64 8 72 9" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="28" cy="9" r="4.5" fill="#7dd3fc"/><circle cx="72" cy="9" r="4.5" fill="#7dd3fc"/><polygon points="${star(6, 50, 54, 30, 30, -90)}" fill="${c}" stroke="${c}" stroke-width="10" stroke-linejoin="round"/>${shine(38, 40, 8, 4)}${face(50, 56)}`; },
+    // 6 หนอนเกลียวเหลือง
+    () => `<path d="M12 66C22 28 40 28 50 48C60 68 78 68 88 32" stroke="#ffc933" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M14 58C24 24 40 24 50 42" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round" fill="none"/>${face(48, 50, .8, 'happy')}`,
+    // 7 ดาวอ้วนเขียวมะนาว
+    () => { const c = '#7ed957'; return `<polygon points="${star(5, 50, 54, 38, 20, -90)}" fill="${c}" stroke="${c}" stroke-width="10" stroke-linejoin="round"/>${shine(40, 38, 7, 4)}${face(50, 56, .85)}`; },
+    // 8 ก้อนเมฆไวโอเล็ตฟ้า
+    () => `<g fill="#7c8cff"><circle cx="32" cy="58" r="21"/><circle cx="52" cy="40" r="23"/><circle cx="70" cy="58" r="21"/><circle cx="50" cy="64" r="21"/></g>${shine(44, 30, 10, 5)}<circle cx="22" cy="66" r="3" fill="#aab4ff"/><circle cx="78" cy="48" r="2.6" fill="#aab4ff"/>${face(50, 58)}`,
+    // 9 คู่กลมสีพีช-แดง (diplococcus)
+    () => `<g transform="rotate(-18 50 50)"><circle cx="32" cy="52" r="25" fill="#ff6b6b"/><circle cx="68" cy="48" r="23" fill="#ff8a7a"/>${shine(24, 40, 7, 4)}${face(31, 54, .8)}${face(69, 50, .78, 'happy')}</g>`,
+    // 10 มีหางแส้ (flagellate) ฟูเชีย
+    () => `<path d="M50 66C34 76 66 82 48 95" stroke="#c026d3" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="42" rx="31" ry="28" fill="#e879f9"/><circle cx="20" cy="34" r="4" fill="#f5b5fc"/><circle cx="80" cy="50" r="3.2" fill="#f5b5fc"/>${shine(36, 28, 9, 5)}${face(50, 46, .95, 'happy')}`
+  ];
+  // [left, top, ขนาด px, ระยะลอย x, y, วินาทีต่อรอบ, delay, องศาเอียง, วินาทีหายใจ]
+  const LAYOUT = [
+    ['6%', '10%', 96, 40, 30, 19, -4, 8, 5.2], ['78%', '6%', 124, -50, 40, 23, -9, 10, 6],
+    ['14%', '68%', 90, 36, -34, 21, -2, 7, 4.8], ['84%', '60%', 104, -34, -40, 18, -12, 9, 5.6],
+    ['44%', '2%', 82, 30, 28, 25, -6, 6, 5], ['2%', '40%', 112, 28, 44, 22, -15, 8, 6.4],
+    ['68%', '80%', 90, -40, -26, 20, -7, 12, 4.6], ['46%', '84%', 122, 44, -20, 26, -10, 5, 5.8],
+    ['90%', '30%', 100, -26, 36, 24, -3, 9, 5.4], ['26%', '24%', 86, 34, 30, 17, -13, 10, 5]
+  ];
+
+  const layer = document.createElement('div');
+  layer.id = 'germLayer';
+  layer.setAttribute('aria-hidden', 'true');
+  layer.innerHTML = GERMS.map((fn, i) => {
+    const [l, t, s, dx, dy, dur, dl, r, br] = LAYOUT[i];
+    return `<div class="germ" style="--l:${l};--t:${t};--s:${s};--dx:${dx}px;--dy:${dy}px;--dur:${dur}s;--delay:${dl}s;--r:${r}deg;--br:${br}s"><svg viewBox="0 0 100 100">${fn()}</svg></div>`;
+  }).join('');
+  screen.insertBefore(layer, screen.firstChild);
+})();
+</script>
 </body>
+  
 </html> 
