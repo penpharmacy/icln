@@ -6,7 +6,7 @@
 <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
 <meta http-equiv="Pragma" content="no-cache">
 <meta http-equiv="Expires" content="0">
-<title>E-Learning Pharmacy - ระบบบทเรียนออนไลน์อัจฉริยะ</title>
+<title>E-Learning IC - ระบบบทเรียนออนไลน์อัจฉริยะ</title>
 <!-- Google Fonts -->
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -40,7 +40,7 @@ fontFamily: { sans: ['Noto Sans Thai', 'sans-serif'] }
 --app-font: 'Noto Sans Thai', sans-serif;
 --app-font-scale: 100%;
 --app-card-radius: 1.5rem;
---app-primary-btn: #15803d;
+--app-primary-btn: #a855f7;
 }
 body {
 font-family: var(--app-font);
@@ -49,12 +49,12 @@ transition: background-color 0.25s, color 0.25s;
 }
 .sidebar-link { transition: all 0.2s ease; }
 .sidebar-link.active {
-background: linear-gradient(90deg, var(--app-sidebar-from, #14532d) 0%, var(--app-sidebar-to, #16a34a) 100%);
+background: linear-gradient(90deg, var(--app-sidebar-from, #7e22ce) 0%, var(--app-sidebar-to, #ec4899) 100%);
 color: #ffffff !important;
-box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+box-shadow: 0 4px 12px rgba(168, 85, 247, 0.28);
 }
 .custom-card { border-radius: var(--app-card-radius); }
-.cert-el-selected { outline: 2px dashed #15803d !important; outline-offset: 4px; }
+.cert-el-selected { outline: 2px dashed #a855f7 !important; outline-offset: 4px; }
 ::-webkit-scrollbar { width: 6px; height: 6px; }
 ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
 .dark ::-webkit-scrollbar-thumb { background: #475569; }
@@ -245,7 +245,7 @@ color: #ffffff !important;
 <i id="authLogoIcon" class="fa-solid fa-capsules text-3xl"></i>
 <img id="authLogoImg" src="" class="hidden w-full h-full object-cover" alt="Logo">
 </div>
-<h1 id="authMainTitle" class="text-2xl font-extrabold text-emerald-800 dark:text-emerald-400">E-Learning Pharmacy</h1>
+<h1 id="authMainTitle" class="text-2xl font-extrabold text-emerald-800 dark:text-emerald-400">E-Learning IC</h1>
 <p id="authSubTitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">เข้าสู่ระบบเพื่อเริ่มการเรียนรู้</p>
 </div>
 
@@ -351,7 +351,7 @@ color: #ffffff !important;
 <img id="navBrandLogoImg" src="" class="hidden w-full h-full object-cover" alt="Brand">
 </div>
 <div>
-<div id="navBrandTitle" class="font-bold text-emerald-900 dark:text-white leading-tight">E-Learning Pharmacy</div>
+<div id="navBrandTitle" class="font-bold text-emerald-900 dark:text-white leading-tight">E-Learning IC</div>
 <div id="navBrandSub" class="text-[11px] text-slate-500 dark:text-slate-400">Hospital Digital Training Platform</div>
 </div>
 </div>
@@ -1037,39 +1037,39 @@ Quiz: [],
 Scores: [],
 Certificates: [],
 Notifications: [
-{ NotificationID: "NTF001", UserID: "ALL", Message: "📢 ยินดีต้อนรับสู่ระบบ E-Learning Pharmacy โรงพยาบาล", Type: "System", Status: "Unread", CreateDate: "26/10/2569 08:00" }
+{ NotificationID: "NTF001", UserID: "ALL", Message: "📢 ยินดีต้อนรับสู่ระบบ E-Learning IC โรงพยาบาล", Type: "System", Status: "Unread", CreateDate: "26/10/2569 08:00" }
 ],
 SiteThemeSettings: {
 fontFamily: "'Noto Sans Thai', sans-serif",
 fontScale: "100%",
 cardRadius: "1.5rem",
-authMainTitle: "E-Learning Pharmacy",
+authMainTitle: "E-Learning IC",
 authSubTitle: "เข้าสู่ระบบเพื่อเริ่มการเรียนรู้",
 lblLoginIdentity: "ชื่อผู้ใช้ หรือ อีเมล",
 lblLoginPassword: "รหัสผ่าน",
 txtBtnLogin: "เข้าสู่ระบบ",
 txtNoAccountPrompt: "ยังไม่มีบัญชีผู้ใช้งาน?",
 txtRegisterLinkLabel: "ลงทะเบียนสมาชิกใหม่",
-authBgFrom: "#f9a8d4",
-authBgVia: "#d8b4fe",
-authBgTo: "#fdf4ff",
+authBgFrom: "#fbcfe8",
+authBgVia: "#e9d5ff",
+authBgTo: "#ffffff",
 authBgImage: "",
-authBtnColor: "#db2777",
+authBtnColor: "#9333ea",
 authLogoIcon: "fa-capsules",
-authLogoImage: "",
-navBrandTitle: "E-Learning Pharmacy",
+authLogoImage: "https://placehold.co/140x140/f3e8ff/7e22ce?text=LOGO",
+navBrandTitle: "E-Learning IC",
 navBrandSub: "Hospital Digital Training Platform",
 navBrandLogoIcon: "fa-capsules",
 navBrandLogoImage: "",
-appBgColor: "#f8fafc",
+appBgColor: "#fdf4ff",
 appBgImage: "",
 cardBgColor: "#ffffff",
 navbarBgColor: "#ffffff",
 sidebarBgColor: "#ffffff",
 appTextColor: "#1e293b",
-primaryActionColor: "#16a34a",
-sidebarFromColor: "#15803d",
-sidebarToColor: "#65a30d",
+primaryActionColor: "#a855f7",
+sidebarFromColor: "#7e22ce",
+sidebarToColor: "#ec4899",
 sidebarFooterTitle: "Email & Supabase",
 sidebarFooterDesc: "เชื่อมต่อฐานข้อมูล Supabase Cloud และส่งเกียรติบัตร PDF เข้าอีเมลผ่าน Brevo API อัตโนมัติ",
 menuLabels: {
@@ -9750,7 +9750,7 @@ container.innerHTML = `
 <div class="custom-card bg-white dark:bg-slate-800 p-6 sm:p-8 shadow-sm border space-y-5">
 <div>
 <h2 class="text-2xl font-bold text-emerald-900 dark:text-white"><i class="fa-solid fa-diagram-project mr-2 text-emerald-600"></i>โครงสร้างระบบ & ขั้นตอนการทำงานจริง (Supabase Cloud)</h2>
-<p class="text-xs text-slate-600 dark:text-slate-300 mt-1">สรุปสถาปัตยกรรมและกระบวนการทำงานจริงของระบบ E-Learning Pharmacy (ไม่ได้เชื่อมต่อ Google Sheets แล้ว)</p>
+<p class="text-xs text-slate-600 dark:text-slate-300 mt-1">สรุปสถาปัตยกรรมและกระบวนการทำงานจริงของระบบ E-Learning IC (ไม่ได้เชื่อมต่อ Google Sheets แล้ว)</p>
 </div>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-4 text-xs">
