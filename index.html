@@ -9848,6 +9848,206 @@ else if (type === 'waves') inner = `<path d="M0 ${s/2} Q${s/4} ${s*0.15} ${s/2} 
 else if (type === 'hex') inner = `<polygon points="${s/2},2 ${s-2},${s*0.28} ${s-2},${s*0.72} ${s/2},${s-2} 2,${s*0.72} 2,${s*0.28}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="1.2"/>`;
 else if (type === 'cross') inner = `<path d="M${s/2} ${s*0.25} V${s*0.75} M${s*0.25} ${s/2} H${s*0.75}" stroke="${c}" stroke-opacity="${op}" stroke-width="2" stroke-linecap="round"/>`;
 else if (type === 'hearts') inner = `<path d="M${s/2} ${s*0.72} C${s*0.2} ${s*0.5} ${s*0.2} ${s*0.22} ${s*0.38} ${s*0.28} C${s*0.46} ${s*0.3} ${s*0.5} ${s*0.38} ${s*0.5} ${s*0.38} C${s*0.5} ${s*0.38} ${s*0.54} ${s*0.3} ${s*0.62} ${s*0.28} C${s*0.8} ${s*0.22} ${s*0.8} ${s*0.5} ${s/2} ${s*0.72} Z" fill="${c}" fill-opacity="${op}"/>`;
+else if (type === 'diamonds') inner = `<polygon points="${s/2},2 ${s-2},${s/2} ${s/2},${s-2} 2,${s/2}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="1.6"/>`;
+else if (type === 'triangles') inner = `<polygon points="${s/2},${s*0.18} ${s*0.84},${s*0.82} ${s*0.16},${s*0.82}" fill="${c}" fill-opacity="${op*0.6}"/>`;
+else if (type === 'stars') inner = `<polygon points="${s*0.5},${s*0.12} ${s*0.61},${s*0.38} ${s*0.88},${s*0.4} ${s*0.67},${s*0.58} ${s*0.74},${s*0.85} ${s*0.5},${s*0.7} ${s*0.26},${s*0.85} ${s*0.33},${s*0.58} ${s*0.12},${s*0.4} ${s*0.39},${s*0.38}" fill="${c}" fill-opacity="${op}"/>`;
+else if (type === 'checker') inner = `<rect x="0" y="0" width="${s/2}" height="${s/2}" fill="${c}" fill-opacity="${op*0.65}"/><rect x="${s/2}" y="${s/2}" width="${s/2}" height="${s/2}" fill="${c}" fill-opacity="${op*0.65}"/>`;
+else if (type === 'zigzag') inner = `<path d="M0 ${s*0.75} L${s*0.25} ${s*0.25} L${s*0.5} ${s*0.75} L${s*0.75} ${s*0.25} L${s} ${s*0.75}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="2" stroke-linejoin="round"/>`;
+else if (type === 'confetti') inner = `<rect x="${s*0.15}" y="${s*0.2}" width="${s*0.16}" height="${s*0.09}" rx="2" transform="rotate(25 ${s*0.15} ${s*0.2})" fill="${c}" fill-opacity="${op}"/><circle cx="${s*0.72}" cy="${s*0.28}" r="${Math.max(1.8,s*0.08)}" fill="${c}" fill-opacity="${op}"/><rect x="${s*0.52}" y="${s*0.72}" width="${s*0.18}" height="${s*0.08}" rx="2" transform="rotate(-30 ${s*0.52} ${s*0.72})" fill="${c}" fill-opacity="${op}"/>`;
+else if (type === 'bubbles') inner = `<circle cx="${s*0.32}" cy="${s*0.35}" r="${s*0.18}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="1.6"/><circle cx="${s*0.72}" cy="${s*0.7}" r="${s*0.13}" fill="none" stroke="${c}" stroke-opacity="${op*0.8}" stroke-width="1.4"/><circle cx="${s*0.75}" cy="${s*0.24}" r="${s*0.07}" fill="${c}" fill-opacity="${op*0.6}"/>`;
+else return '';
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${inner}</svg>`;
+return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+},
+getStickers(theme, customCartoons = []) {
+const germs = ['🦠', '🧫', '🧪', '🧬', '🫧', '🔬', '💊', '🩺'];
+const medical = ['💊', '💉', '🩺', '🏥', '🩹', '❤️‍🩹', '🧬', '🔬'];
+const shapes = ['⭐', '☁️', '🌸', '🌈', '✨', '💖', '🦋', '🍀'];
+const custom = (Array.isArray(customCartoons) ? customCartoons : []).map(c => ({ type: 'img', src: c.src }));
+if (theme === 'germs') return germs.map(e => ({ type: 'emoji', val: e }));
+if (theme === 'medical') return medical.map(e => ({ type: 'emoji', val: e }));
+if (theme === 'cute_shapes') return shapes.map(e => ({ type: 'emoji', val: e }));
+if (theme === 'custom_only') return custom;
+if (theme === 'mixed') return [...custom, ...germs.map(e => ({ type: 'emoji', val: e })), ...shapes.map(e => ({ type: 'emoji', val: e }))];
+return [];
+},
+renderHost(hostEl, cfg, isPreview = false) {
+if (!hostEl) return;
+hostEl.style.position = 'absolute';
+hostEl.style.inset = '0';
+hostEl.style.overflow = 'hidden';
+hostEl.style.pointerEvents = 'none';
+hostEl.style.zIndex = '0';
+if (!cfg || cfg.enabled === false) { hostEl.innerHTML = ''; return; }
+const bgGrad = cfg.bgGradientEnabled ? `linear-gradient(135deg, ${cfg.bgFrom || '#f9a8d4'}, ${cfg.bgVia || '#d8b4fe'}, ${cfg.bgTo || '#fdf4ff'})` : '';
+const patUrl = this.buildPatternUrl(cfg.patternType, cfg.patternColor, cfg.patternOpacity, cfg.patternSize);
+const imgHtml = cfg.bgImage ? `<img src="${sanitizeHTML(cfg.bgImage)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${(cfg.bgImageOpacity ?? 100)/100};filter:blur(${cfg.bgImageBlur ?? 0}px);" alt="">` : '';
+const stickers = this.getStickers(cfg.cartoonTheme, cfg.customCartoons);
+const count = Math.max(0, Math.min(12, Number(cfg.cartoonCount) || 6));
+const sz = Math.max(36, Math.min(150, Number(cfg.cartoonSize) || 80));
+const op = Math.max(0.1, Math.min(1, (Number(cfg.cartoonOpacity) || 80) / 100));
+const durBase = cfg.cartoonSpeed === 'fast' ? 8 : (cfg.cartoonSpeed === 'normal' ? 14 : 22);
+const positions = [['6%','12%'],['82%','10%'],['12%','72%'],['80%','68%'],['45%','6%'],['4%','42%'],['88%','38%'],['52%','78%'],['25%','22%'],['70%','24%'],['28%','80%'],['66%','62%']];
+const stickersHtml = (cfg.cartoonTheme !== 'none' && stickers.length) ? Array.from({ length: count }, (_, i) => {
+const st = stickers[i % stickers.length];
+const [lx, ty] = positions[i % positions.length];
+const anim = cfg.cartoonSpeed === 'still' ? '' : `animation: germDrift ${durBase + (i % 5) * 2}s ease-in-out -${i * 1.3}s infinite alternate; --dx:${(i%2?24:-24)}px; --dy:${(i%3?18:-18)}px; --r:${(i%2?8:-8)}deg;`;
+const content = st.type === 'img'
+? `<img src="${sanitizeHTML(st.src)}" style="width:${sz}px;height:${sz}px;object-fit:contain;" alt="">`
+: `<span style="font-size:${Math.round(sz*0.62)}px;line-height:1;">${st.val}</span>`;
+return `<div style="position:absolute;left:${lx};top:${ty};opacity:${op};${anim}">${content}</div>`;
+}).join('') : '';
+hostEl.innerHTML = `
+<div style="position:absolute;inset:0;${bgGrad ? `background:${bgGrad};` : ''}"></div>
+${imgHtml}
+${patUrl ? `<div style="position:absolute;inset:0;background-image:${patUrl};background-repeat:repeat;"></div>` : ''}
+${stickersHtml}
+`;
+}
+};
+
+function applyBgStudioForCurrentContext() {
+ensureBgStudioConfig();
+const bs = db.SiteThemeSettings.bgStudio;
+const authScreen = document.getElementById('authScreen');
+if (authScreen && bs.login) {
+let host = document.getElementById('bgStudioLoginLayer');
+if (!host) {
+host = document.createElement('div');
+host.id = 'bgStudioLoginLayer';
+authScreen.insertBefore(host, authScreen.firstChild);
+}
+BG_CARTOON_ENGINE.renderHost(host, bs.login, false);
+}
+const mainEl = document.getElementById('mainViewContent');
+if (mainEl) {
+mainEl.style.position = 'relative';
+mainEl.style.zIndex = '1';
+const pageCfg = (bs[currentView] && bs[currentView].enabled) ? bs[currentView] : bs.global;
+let mainHost = document.getElementById('bgStudioMainLayer');
+if (!mainHost) {
+mainHost = document.createElement('div');
+mainHost.id = 'bgStudioMainLayer';
+mainEl.parentElement.style.position = 'relative';
+mainEl.parentElement.insertBefore(mainHost, mainEl);
+}
+BG_CARTOON_ENGINE.renderHost(mainHost, pageCfg, false);
+}
+}
+
+let bgStudioActiveTab = 'login';
+let bgStudioUndoStack = [];
+
+const BG_STUDIO_COLOR_TONES = [
+{ name: 'ชมพู-ม่วง-ขาว', from: '#f9a8d4', via: '#d8b4fe', to: '#fdf4ff', pat: '#a855f7' },
+{ name: 'เขียวมิ้นต์-ฟ้าอ่อน', from: '#a7f3d0', via: '#bae6fd', to: '#f0fdfa', pat: '#0d9488' },
+{ name: 'ฟ้า-น้ำเงินพาสเทล', from: '#bfdbfe', via: '#c7d2fe', to: '#eff6ff', pat: '#2563eb' },
+{ name: 'พีช-ส้ม-ครีม', from: '#fecdd3', via: '#fed7aa', to: '#fff7ed', pat: '#ea580c' },
+{ name: 'เหลือง-เขียวมะนาว', from: '#fef08a', via: '#d9f99d', to: '#ecfccb', pat: '#65a30d' },
+{ name: 'มิดไนท์ดาร์ก', from: '#1e1b4b', via: '#312e81', to: '#0f172a', pat: '#818cf8' },
+{ name: 'ขาวคลีนมินิมอล', from: '#ffffff', via: '#f8fafc', to: '#e2e8f0', pat: '#64748b' }
+];
+
+function pushBgStudioUndoSnapshot() {
+ensureBgStudioConfig();
+const cfg = getActiveBgStudioDraft();
+const snap = JSON.stringify({ tab: bgStudioActiveTab, cfg });
+if (bgStudioUndoStack.length && bgStudioUndoStack[bgStudioUndoStack.length - 1] === snap) return;
+bgStudioUndoStack.push(snap);
+if (bgStudioUndoStack.length > 25) bgStudioUndoStack.shift();
+}
+
+function undoBgStudioChange() {
+if (!bgStudioUndoStack.length) {
+showNonBlockingToast('ไม่มีประวัติการแก้ไขก่อนหน้าให้ย้อนกลับ', 'warning');
+return;
+}
+const last = JSON.parse(bgStudioUndoStack.pop());
+if (last && last.tab && last.cfg) {
+ensureBgStudioConfig();
+db.SiteThemeSettings.bgStudio[last.tab] = last.cfg;
+bgStudioActiveTab = last.tab;
+saveDB();
+applyBgStudioForCurrentContext();
+renderBgStudioView(document.getElementById('mainViewContent'));
+showNonBlockingToast('ย้อนกลับการแก้ไขพื้นหลังเรียบร้อยแล้ว', 'info');
+}
+}
+
+function applyBgStudioColorTonePreset(idx) {
+const tone = BG_STUDIO_COLOR_TONES[idx];
+if (!tone) return;
+pushBgStudioUndoSnapshot();
+const cfg = getActiveBgStudioDraft();
+cfg.enabled = true;
+cfg.bgGradientEnabled = true;
+cfg.bgFrom = tone.from;
+cfg.bgVia = tone.via;
+cfg.bgTo = tone.to;
+cfg.patternColor = tone.pat;
+renderBgStudioView(document.getElementById('mainViewContent'));
+showNonBlockingToast(`เปลี่ยนโทนสีเป็น "${tone.name}" แล้ว`, 'success');
+}
+
+function disableBgStudioPatternAndCartoon() {
+pushBgStudioUndoSnapshot();
+const cfg = getActiveBgStudioDraft();
+cfg.patternType = 'none';
+cfg.cartoonTheme = 'none';
+renderBgStudioView(document.getElementById('mainViewContent'));
+showNonBlockingToast('ปิดลวดลายและตัวการ์ตูนแล้ว (เหลือเฉพาะสีพื้น/รูปภาพ)', 'info');
+}
+
+function applyBgStudioToSelectedPages() {
+const checked = [...document.querySelectorAll('.bgStTargetPageChk:checked')].map(el => el.value);
+if (!checked.length) {
+showNonBlockingToast('กรุณาเลือกอย่างน้อย 1 หน้าที่ต้องการนำพื้นหลังไปใช้', 'warning');
+return;
+}
+const src = JSON.parse(JSON.stringify(readBgStudioFormIntoDraft()));
+checked.forEach(pageKey => {
+db.SiteThemeSettings.bgStudio[pageKey] = JSON.parse(JSON.stringify(src));
+});
+saveDB();
+applyBgStudioForCurrentContext();
+syncGlobalSettingsToCloud();
+showNonBlockingToast(`นำพื้นหลังนี้ไปใช้กับ ${checked.length} หน้าที่เลือกเรียบร้อยแล้ว!`, 'success');
+}
+
+const BG_STUDIO_PAGE_TABS = [
+login: createDefaultBgPageConfig({ enabled: true, bgGradientEnabled: true, cartoonTheme: 'germs', cartoonCount: 10 }),
+global: createDefaultBgPageConfig(),
+dashboard: createDefaultBgPageConfig(),
+classroom: createDefaultBgPageConfig(),
+certificates: createDefaultBgPageConfig(),
+leaderboard: createDefaultBgPageConfig()
+};
+
+function ensureBgStudioConfig() {
+if (!db.SiteThemeSettings) db.SiteThemeSettings = {};
+if (!db.SiteThemeSettings.bgStudio || typeof db.SiteThemeSettings.bgStudio !== 'object') {
+db.SiteThemeSettings.bgStudio = JSON.parse(JSON.stringify(DEFAULT_BG_STUDIO_CONFIG));
+}
+Object.keys(DEFAULT_BG_STUDIO_CONFIG).forEach(k => {
+if (!db.SiteThemeSettings.bgStudio[k]) {
+db.SiteThemeSettings.bgStudio[k] = JSON.parse(JSON.stringify(DEFAULT_BG_STUDIO_CONFIG[k]));
+}
+});
+}
+
+const BG_CARTOON_ENGINE = {
+buildPatternUrl(type, color, opacityPct, size) {
+const op = Math.max(0.04, Math.min(0.85, (Number(opacityPct) || 18) / 100));
+const s = Math.max(16, Math.min(96, Number(size) || 32));
+const c = color || '#a855f7';
+let inner = '';
+if (type === 'dots') inner = `<circle cx="${s/2}" cy="${s/2}" r="${Math.max(2, s*0.12)}" fill="${c}" fill-opacity="${op}"/>`;
+else if (type === 'grid') inner = `<path d="M ${s} 0 L 0 0 0 ${s}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="1"/>`;
+else if (type === 'stripes') inner = `<path d="M0 ${s} L${s} 0 M-${s/4} ${s/4} L${s/4} -${s/4} M${s*0.75} ${s*1.25} L${s*1.25} ${s*0.75}" stroke="${c}" stroke-opacity="${op}" stroke-width="2"/>`;
+else if (type === 'waves') inner = `<path d="M0 ${s/2} Q${s/4} ${s*0.15} ${s/2} ${s/2} T${s} ${s/2}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="2"/>`;
+else if (type === 'hex') inner = `<polygon points="${s/2},2 ${s-2},${s*0.28} ${s-2},${s*0.72} ${s/2},${s-2} 2,${s*0.72} 2,${s*0.28}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="1.2"/>`;
+else if (type === 'cross') inner = `<path d="M${s/2} ${s*0.25} V${s*0.75} M${s*0.25} ${s/2} H${s*0.75}" stroke="${c}" stroke-opacity="${op}" stroke-width="2" stroke-linecap="round"/>`;
+else if (type === 'hearts') inner = `<path d="M${s/2} ${s*0.72} C${s*0.2} ${s*0.5} ${s*0.2} ${s*0.22} ${s*0.38} ${s*0.28} C${s*0.46} ${s*0.3} ${s*0.5} ${s*0.38} ${s*0.5} ${s*0.38} C${s*0.5} ${s*0.38} ${s*0.54} ${s*0.3} ${s*0.62} ${s*0.28} C${s*0.8} ${s*0.22} ${s*0.8} ${s*0.5} ${s/2} ${s*0.72} Z" fill="${c}" fill-opacity="${op}"/>`;
 else return '';
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${inner}</svg>`;
 return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
