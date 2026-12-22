@@ -9780,7 +9780,345 @@ container.innerHTML = `
 </div>
 `;
 }
+// ==================== VIEW 14: ADMIN BACKGROUND & CARTOON STUDIO ====================
+let bgStudioActiveTab = 'login';
 
+const BG_STUDIO_PAGE_TABS = [
+{ key: 'login', label: 'หน้า Login', icon: 'fa-right-to-bracket' },
+{ key: 'global', label: 'ทุกหน้าเว็บหลัก (Global)', icon: 'fa-globe' },
+{ key: 'dashboard', label: 'แดชบอร์ด', icon: 'fa-chart-pie' },
+{ key: 'classroom', label: 'ห้องเรียนออนไลน์', icon: 'fa-laptop-medical' },
+{ key: 'certificates', label: 'เกียรติบัตร', icon: 'fa-award' },
+{ key: 'leaderboard', label: 'จัดอันดับคะแนน', icon: 'fa-trophy' }
+];
+
+function selectBgStudioTargetPage(tabKey) {
+bgStudioActiveTab = tabKey;
+renderBgStudioView(document.getElementById('mainViewContent'));
+}
+
+function getActiveBgStudioDraft() {
+ensureBgStudioConfig();
+if (!db.SiteThemeSettings.bgStudio[bgStudioActiveTab]) {
+db.SiteThemeSettings.bgStudio[bgStudioActiveTab] = createDefaultBgPageConfig();
+}
+return db.SiteThemeSettings.bgStudio[bgStudioActiveTab];
+}
+
+function renderBgStudioView(container) {
+if (!hasPermission('manageBackgrounds') && !hasPermission('manageTheme')) return;
+ensureBgStudioConfig();
+const cfg = getActiveBgStudioDraft();
+const customCartoons = Array.isArray(cfg.customCartoons) ? cfg.customCartoons : [];
+
+container.innerHTML = `
+<div class="flex flex-wrap justify-between items-center gap-3">
+<div>
+<h2 class="text-2xl font-bold text-fuchsia-800 dark:text-fuchsia-300">
+<i class="fa-solid fa-wand-magic-sparkles mr-2"></i>สตูดิโอสร้างลวดลาย ตัวการ์ตูน & ภาพพื้นหลัง
+</h2>
+<p class="text-xs text-slate-500">ปรับแต่งลวดลายเรขาคณิต ตัวการ์ตูนลอยได้ หรืออัปโหลดภาพพื้นหลังแยกได้ทั้งหน้า Login และหน้าเว็บอื่นๆ พร้อมซิงก์ทุกเครื่อง</p>
+</div>
+<div class="flex flex-wrap gap-2">
+<button type="button" onclick="resetBgStudioPageConfig()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-semibold hover:bg-slate-300 transition">
+<i class="fa-solid fa-rotate-left mr-1"></i> คืนค่าหน้านี้
+</button>
+<button type="button" onclick="copyBgStudioToAllPages()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow transition">
+<i class="fa-solid fa-clone mr-1"></i> ใช้ชุดนี้กับทุกหน้าหลัก
+</button>
+<button type="button" onclick="saveBgStudioConfig()" class="px-5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold shadow transition">
+<i class="fa-solid fa-floppy-disk mr-1"></i> บันทึก & ซิงก์ทุกเครื่อง
+</button>
+</div>
+</div>
+
+<!-- แท็บเลือกหน้าที่ต้องการตกแต่ง -->
+<div class="flex flex-wrap gap-2">
+${BG_STUDIO_PAGE_TABS.map(tab => `
+<button type="button" onclick="selectBgStudioTargetPage('${tab.key}')" class="px-3.5 py-2 rounded-xl text-xs font-bold flex items-center gap-1.5 transition ${bgStudioActiveTab === tab.key ? 'bg-fuchsia-600 text-white shadow' : 'bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:bg-fuchsia-50'}">
+<i class="fa-solid ${tab.icon}"></i> ${tab.label}
+<span class="w-2 h-2 rounded-full ${db.SiteThemeSettings.bgStudio[tab.key]?.enabled ? 'bg-emerald-400' : 'bg-slate-300'}"></span>
+</button>
+`).join('')}
+</div>
+
+<div class="grid grid-cols-1 xl:grid-cols-12 gap-5 text-xs">
+<!-- แผงควบคุมด้านซ้าย -->
+<div class="xl:col-span-5 space-y-4">
+<div class="custom-card bg-white dark:bg-slate-800 p-5 border border-slate-100 dark:border-slate-700 shadow-sm space-y-3">
+<label class="flex items-center justify-between cursor-pointer">
+<span class="font-bold text-sm text-fuchsia-900 dark:text-fuchsia-300">เปิดใช้งานพื้นหลัง/ลวดลายสำหรับหน้านี้</span>
+<input type="checkbox" id="bgStEnabled" ${cfg.enabled !== false ? 'checked' : ''} onchange="updateBgStudioLivePreview()" class="w-5 h-5 accent-fuchsia-600 rounded">
+</label>
+
+<div class="pt-2 border-t dark:border-slate-700 space-y-2">
+<label class="flex items-center gap-2 font-bold">
+<input type="checkbox" id="bgStGradOn" ${cfg.bgGradientEnabled ? 'checked' : ''} onchange="updateBgStudioLivePreview()" class="w-4 h-4 accent-fuchsia-600 rounded">
+ใช้สีพื้นหลังไล่ระดับ (Gradient)
+</label>
+<div class="grid grid-cols-3 gap-2">
+<div><label class="block mb-1 text-[11px]">สีที่ 1</label><input type="color" id="bgStFrom" value="${cfg.bgFrom || '#f9a8d4'}" oninput="updateBgStudioLivePreview()" class="w-full h-8 rounded cursor-pointer"></div>
+<div><label class="block mb-1 text-[11px]">สีที่ 2</label><input type="color" id="bgStVia" value="${cfg.bgVia || '#d8b4fe'}" oninput="updateBgStudioLivePreview()" class="w-full h-8 rounded cursor-pointer"></div>
+<div><label class="block mb-1 text-[11px]">สีที่ 3</label><input type="color" id="bgStTo" value="${cfg.bgTo || '#fdf4ff'}" oninput="updateBgStudioLivePreview()" class="w-full h-8 rounded cursor-pointer"></div>
+</div>
+</div>
+</div>
+
+<!-- อัปโหลดภาพพื้นหลัง -->
+<div class="custom-card bg-white dark:bg-slate-800 p-5 border border-slate-100 dark:border-slate-700 shadow-sm space-y-2.5">
+<div class="flex justify-between items-center">
+<span class="font-bold text-sm text-blue-900 dark:text-blue-300"><i class="fa-solid fa-image mr-1"></i> ภาพพื้นหลัง (Upload / URL)</span>
+${cfg.bgImage ? `<button type="button" onclick="clearBgStudioImage()" class="text-rose-600 font-bold hover:underline"><i class="fa-solid fa-trash-can"></i> ลบภาพ</button>` : ''}
+</div>
+<div class="flex gap-1.5">
+<input id="bgStImgUrl" type="text" value="${sanitizeHTML(cfg.bgImage || '')}" oninput="updateBgStudioLivePreview()" placeholder="วาง URL รูปภาพ หรือกดอัปโหลด" class="flex-1 px-3 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900">
+<label class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer shrink-0">
+<i class="fa-solid fa-upload mr-1"></i> อัปโหลด
+<input type="file" accept="image/*" class="hidden" onchange="onBgStudioImageUpload(this)">
+</label>
+</div>
+<div class="grid grid-cols-2 gap-3 pt-1">
+<div>
+<label class="block mb-0.5 text-[11px]">ความชัดภาพพื้นหลัง: <span id="lblBgStImgOp">${cfg.bgImageOpacity ?? 100}%</span></label>
+<input type="range" id="bgStImgOp" min="10" max="100" value="${cfg.bgImageOpacity ?? 100}" oninput="document.getElementById('lblBgStImgOp').textContent=this.value+'%'; updateBgStudioLivePreview()" class="w-full accent-blue-600">
+</div>
+<div>
+<label class="block mb-0.5 text-[11px]">ความเบลอ (Blur): <span id="lblBgStImgBlur">${cfg.bgImageBlur ?? 0}px</span></label>
+<input type="range" id="bgStImgBlur" min="0" max="16" value="${cfg.bgImageBlur ?? 0}" oninput="document.getElementById('lblBgStImgBlur').textContent=this.value+'px'; updateBgStudioLivePreview()" class="w-full accent-indigo-600">
+</div>
+</div>
+</div>
+
+<!-- ลวดลายพื้นหลัง SVG -->
+<div class="custom-card bg-white dark:bg-slate-800 p-5 border border-slate-100 dark:border-slate-700 shadow-sm space-y-2.5">
+<div class="font-bold text-sm text-emerald-800 dark:text-emerald-300"><i class="fa-solid fa-border-all mr-1"></i> ลวดลายพื้นหลัง (SVG Patterns)</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block mb-1 text-[11px]">เลือกลวดลาย</label>
+<select id="bgStPatType" onchange="updateBgStudioLivePreview()" class="w-full px-2.5 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900">
+<option value="none" ${cfg.patternType === 'none' ? 'selected' : ''}>ไม่ใส่ลวดลาย</option>
+<option value="dots" ${cfg.patternType === 'dots' ? 'selected' : ''}>ลายจุดน่ารัก (Polka Dots)</option>
+<option value="grid" ${cfg.patternType === 'grid' ? 'selected' : ''}>ลายตาราง (Grid)</option>
+<option value="stripes" ${cfg.patternType === 'stripes' ? 'selected' : ''}>ลายเส้นทแยง (Stripes)</option>
+<option value="waves" ${cfg.patternType === 'waves' ? 'selected' : ''}>ลายคลื่น (Waves)</option>
+<option value="hex" ${cfg.patternType === 'hex' ? 'selected' : ''}>ลายรังผึ้ง (Hexagon)</option>
+<option value="cross" ${cfg.patternType === 'cross' ? 'selected' : ''}>ลายกากบาทการแพทย์ (Cross)</option>
+<option value="hearts" ${cfg.patternType === 'hearts' ? 'selected' : ''}>ลายหัวใจ (Hearts)</option>
+</select>
+</div>
+<div>
+<label class="block mb-1 text-[11px]">สีลวดลาย</label>
+<input type="color" id="bgStPatColor" value="${cfg.patternColor || '#6366f1'}" oninput="updateBgStudioLivePreview()" class="w-full h-9 rounded-xl cursor-pointer">
+</div>
+</div>
+<div class="grid grid-cols-2 gap-3">
+<div>
+<label class="block mb-0.5 text-[11px]">ความเข้มลวดลาย: <span id="lblBgStPatOp">${cfg.patternOpacity ?? 18}%</span></label>
+<input type="range" id="bgStPatOp" min="4" max="80" value="${cfg.patternOpacity ?? 18}" oninput="document.getElementById('lblBgStPatOp').textContent=this.value+'%'; updateBgStudioLivePreview()" class="w-full accent-emerald-600">
+</div>
+<div>
+<label class="block mb-0.5 text-[11px]">ขนาดช่องลาย: <span id="lblBgStPatSize">${cfg.patternSize ?? 32}px</span></label>
+<input type="range" id="bgStPatSize" min="16" max="80" value="${cfg.patternSize ?? 32}" oninput="document.getElementById('lblBgStPatSize').textContent=this.value+'px'; updateBgStudioLivePreview()" class="w-full accent-emerald-600">
+</div>
+</div>
+</div>
+
+<!-- ตัวการ์ตูนลอยได้ -->
+<div class="custom-card bg-white dark:bg-slate-800 p-5 border border-slate-100 dark:border-slate-700 shadow-sm space-y-2.5">
+<div class="font-bold text-sm text-amber-700 dark:text-amber-300"><i class="fa-solid fa-face-smile-beam mr-1"></i> ตัวการ์ตูน & สติกเกอร์ลอยได้</div>
+<div class="grid grid-cols-2 gap-2">
+<div>
+<label class="block mb-1 text-[11px]">ชุดตัวการ์ตูน</label>
+<select id="bgStCartoonTheme" onchange="updateBgStudioLivePreview()" class="w-full px-2.5 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900">
+<option value="none" ${cfg.cartoonTheme === 'none' ? 'selected' : ''}>ไม่แสดงตัวการ์ตูน</option>
+<option value="germs" ${cfg.cartoonTheme === 'germs' ? 'selected' : ''}>🦠 เชื้อโรคน่ารัก (10 แบบ)</option>
+<option value="medical" ${cfg.cartoonTheme === 'medical' ? 'selected' : ''}>💊 การ์ตูนการแพทย์ & เภสัช</option>
+<option value="cute_shapes" ${cfg.cartoonTheme === 'cute_shapes' ? 'selected' : ''}>⭐ ดาว เมฆ ดอกไม้ สายรุ้ง</option>
+<option value="custom_only" ${cfg.cartoonTheme === 'custom_only' ? 'selected' : ''}>🖼️ เฉพาะรูปที่ฉันอัปโหลดเอง</option>
+<option value="mixed" ${cfg.cartoonTheme === 'mixed' ? 'selected' : ''}>✨ ผสมทั้งหมด</option>
+</select>
+</div>
+<div>
+<label class="block mb-1 text-[11px]">ความเร็วการลอย</label>
+<select id="bgStCartoonSpeed" onchange="updateBgStudioLivePreview()" class="w-full px-2.5 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900">
+<option value="slow" ${cfg.cartoonSpeed === 'slow' ? 'selected' : ''}>ลอยช้าๆ สบายตา</option>
+<option value="normal" ${cfg.cartoonSpeed === 'normal' ? 'selected' : ''}>ความเร็วปกติ</option>
+<option value="fast" ${cfg.cartoonSpeed === 'fast' ? 'selected' : ''}>ลอยเร็วสนุกสนาน</option>
+<option value="still" ${cfg.cartoonSpeed === 'still' ? 'selected' : ''}>อยู่นิ่ง (ไม่ขยับ)</option>
+</select>
+</div>
+</div>
+<div class="grid grid-cols-3 gap-2">
+<div>
+<label class="block mb-0.5 text-[11px]">จำนวน: <span id="lblBgStCount">${cfg.cartoonCount ?? 6}</span></label>
+<input type="range" id="bgStCount" min="1" max="12" value="${cfg.cartoonCount ?? 6}" oninput="document.getElementById('lblBgStCount').textContent=this.value; updateBgStudioLivePreview()" class="w-full accent-amber-500">
+</div>
+<div>
+<label class="block mb-0.5 text-[11px]">ขนาด: <span id="lblBgStSize">${cfg.cartoonSize ?? 80}px</span></label>
+<input type="range" id="bgStSize" min="40" max="150" value="${cfg.cartoonSize ?? 80}" oninput="document.getElementById('lblBgStSize').textContent=this.value+'px'; updateBgStudioLivePreview()" class="w-full accent-amber-500">
+</div>
+<div>
+<label class="block mb-0.5 text-[11px]">ความชัด: <span id="lblBgStCOp">${cfg.cartoonOpacity ?? 80}%</span></label>
+<input type="range" id="bgStCOp" min="10" max="100" value="${cfg.cartoonOpacity ?? 80}" oninput="document.getElementById('lblBgStCOp').textContent=this.value+'%'; updateBgStudioLivePreview()" class="w-full accent-amber-500">
+</div>
+</div>
+
+<!-- อัปโหลดตัวการ์ตูน / สติกเกอร์เอง -->
+<div class="pt-2 border-t dark:border-slate-700 space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-bold text-[11px]">อัปโหลดตัวการ์ตูน/สติกเกอร์ (PNG/SVG)</span>
+<label class="px-2.5 py-1 rounded-lg bg-amber-500 hover:bg-amber-600 text-white font-bold cursor-pointer">
++ เพิ่มรูปการ์ตูน
+<input type="file" accept="image/*" class="hidden" onchange="onBgStudioCustomCartoonUpload(this)">
+</label>
+</div>
+<div class="flex flex-wrap gap-2">
+${customCartoons.map((c, idx) => `
+<div class="relative w-14 h-14 p-1 rounded-xl border bg-slate-50 dark:bg-slate-900">
+<img src="${sanitizeHTML(c.src)}" class="w-full h-full object-contain" alt="">
+<button type="button" onclick="removeBgStudioCustomCartoon(${idx})" class="absolute -top-1.5 -right-1.5 w-4 h-4 rounded-full bg-rose-600 text-white text-[9px] flex items-center justify-center shadow" title="ลบ">×</button>
+</div>
+`).join('') || '<span class="text-[11px] text-slate-400">ยังไม่มีรูปการ์ตูนที่อัปโหลดเอง</span>'}
+</div>
+</div>
+</div>
+</div>
+
+<!-- พรีวิวสดด้านขวา -->
+<div class="xl:col-span-7 space-y-3">
+<div class="custom-card bg-white dark:bg-slate-800 p-4 border border-slate-100 dark:border-slate-700 shadow-sm space-y-2">
+<div class="flex justify-between items-center">
+<span class="font-bold text-sm text-slate-700 dark:text-slate-200"><i class="fa-solid fa-eye text-fuchsia-600 mr-1.5"></i>ตัวอย่างแสดงผลจริง (${BG_STUDIO_PAGE_TABS.find(x => x.key === bgStudioActiveTab)?.label || bgStudioActiveTab})</span>
+<span class="text-[11px] text-slate-400">ปรับค่าทางซ้ายแล้วดูผลลัพธ์ได้ทันที</span>
+</div>
+<div id="bgStudioLivePreviewBox" class="relative w-full h-[460px] rounded-2xl overflow-hidden border border-slate-200 dark:border-slate-700 bg-slate-100 flex items-center justify-center">
+<div id="bgStudioLivePreviewLayer" class="bg-studio-layer-wrap"></div>
+<div class="relative z-10 max-w-xs w-[86%] p-5 rounded-3xl shadow-xl border border-white/70 bg-white/70 dark:bg-slate-900/70 backdrop-blur-md text-center space-y-2">
+<div class="w-11 h-11 rounded-2xl bg-fuchsia-600 text-white flex items-center justify-center mx-auto shadow">
+<i class="fa-solid ${bgStudioActiveTab === 'login' ? 'fa-capsules' : 'fa-layer-group'} text-lg"></i>
+</div>
+<div class="font-extrabold text-base text-slate-800 dark:text-white">${bgStudioActiveTab === 'login' ? 'ตัวอย่างหน้าเข้าสู่ระบบ' : 'ตัวอย่างการ์ดเนื้อหา'}</div>
+<p class="text-[11px] text-slate-600 dark:text-slate-300">ข้อความและการ์ดจะลอยอยู่ด้านหน้าลวดลายและตัวการ์ตูนอย่างชัดเจน</p>
+</div>
+</div>
+</div>
+</div>
+</div>
+`;
+
+updateBgStudioLivePreview();
+}
+
+function readBgStudioFormIntoDraft() {
+const cfg = getActiveBgStudioDraft();
+const getEl = id => document.getElementById(id);
+if (getEl('bgStEnabled')) cfg.enabled = getEl('bgStEnabled').checked;
+if (getEl('bgStGradOn')) cfg.bgGradientEnabled = getEl('bgStGradOn').checked;
+if (getEl('bgStFrom')) cfg.bgFrom = getEl('bgStFrom').value;
+if (getEl('bgStVia')) cfg.bgVia = getEl('bgStVia').value;
+if (getEl('bgStTo')) cfg.bgTo = getEl('bgStTo').value;
+if (getEl('bgStImgUrl')) cfg.bgImage = getEl('bgStImgUrl').value.trim();
+if (getEl('bgStImgOp')) cfg.bgImageOpacity = Number(getEl('bgStImgOp').value);
+if (getEl('bgStImgBlur')) cfg.bgImageBlur = Number(getEl('bgStImgBlur').value);
+if (getEl('bgStPatType')) cfg.patternType = getEl('bgStPatType').value;
+if (getEl('bgStPatColor')) cfg.patternColor = getEl('bgStPatColor').value;
+if (getEl('bgStPatOp')) cfg.patternOpacity = Number(getEl('bgStPatOp').value);
+if (getEl('bgStPatSize')) cfg.patternSize = Number(getEl('bgStPatSize').value);
+if (getEl('bgStCartoonTheme')) cfg.cartoonTheme = getEl('bgStCartoonTheme').value;
+if (getEl('bgStCartoonSpeed')) cfg.cartoonSpeed = getEl('bgStCartoonSpeed').value;
+if (getEl('bgStCount')) cfg.cartoonCount = Number(getEl('bgStCount').value);
+if (getEl('bgStSize')) cfg.cartoonSize = Number(getEl('bgStSize').value);
+if (getEl('bgStCOp')) cfg.cartoonOpacity = Number(getEl('bgStCOp').value);
+return cfg;
+}
+
+function updateBgStudioLivePreview() {
+const cfg = readBgStudioFormIntoDraft();
+const host = document.getElementById('bgStudioLivePreviewLayer');
+if (host) {
+BG_CARTOON_ENGINE.renderHost(host, cfg, true);
+}
+}
+
+function clearBgStudioImage() {
+const cfg = getActiveBgStudioDraft();
+cfg.bgImage = '';
+const inp = document.getElementById('bgStImgUrl');
+if (inp) inp.value = '';
+updateBgStudioLivePreview();
+}
+
+function onBgStudioImageUpload(fileInput) {
+const file = fileInput.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = async () => {
+const compressed = await compressImageDataUrl(reader.result, 1280, 0.82);
+const inp = document.getElementById('bgStImgUrl');
+if (inp) inp.value = compressed;
+const cfg = getActiveBgStudioDraft();
+cfg.bgImage = compressed;
+cfg.enabled = true;
+const chk = document.getElementById('bgStEnabled');
+if (chk) chk.checked = true;
+fileInput.value = '';
+updateBgStudioLivePreview();
+showNonBlockingToast(`อัปโหลดภาพพื้นหลัง "${file.name}" สำเร็จ`, 'success');
+};
+reader.readAsDataURL(file);
+}
+
+function onBgStudioCustomCartoonUpload(fileInput) {
+const file = fileInput.files[0];
+if (!file) return;
+const reader = new FileReader();
+reader.onload = async () => {
+const compressed = await compressImageDataUrl(reader.result, 320, 0.88);
+const cfg = readBgStudioFormIntoDraft();
+if (!Array.isArray(cfg.customCartoons)) cfg.customCartoons = [];
+cfg.customCartoons.push({ id: 'cc_' + Date.now(), name: file.name, src: compressed });
+if (cfg.cartoonTheme === 'none') cfg.cartoonTheme = 'custom_only';
+cfg.enabled = true;
+fileInput.value = '';
+renderBgStudioView(document.getElementById('mainViewContent'));
+showNonBlockingToast(`เพิ่มตัวการ์ตูน "${file.name}" เรียบร้อยแล้ว`, 'success');
+};
+reader.readAsDataURL(file);
+}
+
+function removeBgStudioCustomCartoon(idx) {
+const cfg = readBgStudioFormIntoDraft();
+if (Array.isArray(cfg.customCartoons)) {
+cfg.customCartoons.splice(idx, 1);
+}
+renderBgStudioView(document.getElementById('mainViewContent'));
+}
+
+async function saveBgStudioConfig() {
+readBgStudioFormIntoDraft();
+await saveDB();
+applyBgStudioForCurrentContext();
+await syncGlobalSettingsToCloud();
+showNonBlockingToast('บันทึกและซิงก์ลวดลาย/พื้นหลังไปทุกเครื่องเรียบร้อยแล้ว!', 'success');
+}
+
+function resetBgStudioPageConfig() {
+db.SiteThemeSettings.bgStudio[bgStudioActiveTab] = JSON.parse(JSON.stringify(DEFAULT_BG_STUDIO_CONFIG[bgStudioActiveTab]));
+saveDB();
+renderBgStudioView(document.getElementById('mainViewContent'));
+showNonBlockingToast('คืนค่าเริ่มต้นของหน้านี้แล้ว', 'info');
+}
+
+function copyBgStudioToAllPages() {
+const src = JSON.parse(JSON.stringify(readBgStudioFormIntoDraft()));
+['global', 'dashboard', 'classroom', 'certificates', 'leaderboard'].forEach(k => {
+db.SiteThemeSettings.bgStudio[k] = JSON.parse(JSON.stringify(src));
+});
+saveDB();
+applyBgStudioForCurrentContext();
+syncGlobalSettingsToCloud();
+showNonBlockingToast('คัดลอกรูปแบบพื้นหลังนี้ไปยังทุกหน้าหลักเรียบร้อยแล้ว', 'success');
+}
 // ==================== NOTIFICATIONS & UTILITIES ====================
 function pushNotification(userId, message, type) {
 const notif = {
