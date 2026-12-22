@@ -9836,6 +9836,35 @@ db.SiteThemeSettings.bgStudio[k] = JSON.parse(JSON.stringify(DEFAULT_BG_STUDIO_C
 }
 
 const BG_CARTOON_ENGINE = {
+getCuteGermSvgs() {
+const INK = '#3b1d5a';
+const star = (n, cx, cy, ro, ri, rot) => Array.from({ length: n * 2 }, (_, i) => {
+const a = (Math.PI * i) / n + (rot * Math.PI) / 180, r = i % 2 ? ri : ro;
+return `${(cx + r * Math.cos(a)).toFixed(1)},${(cy + r * Math.sin(a)).toFixed(1)}`;
+}).join(' ');
+const face = (x, y, k = 1, mood = 'smile') => {
+const eyes = mood === 'happy'
+? `<path d="M-13 -1Q-9.5 -7 -6 -1M6 -1Q9.5 -7 13 -1" stroke="${INK}" stroke-width="2.4" fill="none" stroke-linecap="round"/>`
+: `<ellipse cx="-9" cy="-2" rx="3.4" ry="4.2" fill="${INK}"/><ellipse cx="9" cy="-2" rx="3.4" ry="4.2" fill="${INK}"/><circle cx="-8" cy="-3.7" r="1.2" fill="#fff"/><circle cx="10" cy="-3.7" r="1.2" fill="#fff"/>`;
+const mouth = mood === 'happy'
+? `<path d="M-5 5Q0 14 5 5Z" fill="${INK}"/>`
+: `<path d="M-4 5Q0 10 4 5" stroke="${INK}" stroke-width="2" fill="none" stroke-linecap="round"/>`;
+return `<g transform="translate(${x} ${y}) scale(${k})">${eyes}<ellipse cx="-15" cy="5" rx="4" ry="2.6" fill="#ff7eb6" opacity=".7"/><ellipse cx="15" cy="5" rx="4" ry="2.6" fill="#ff7eb6" opacity=".7"/>${mouth}</g>`;
+};
+const shine = (x, y, rx, ry, rot = -30) => `<ellipse cx="${x}" cy="${y}" rx="${rx}" ry="${ry}" fill="#fff" opacity=".45" transform="rotate(${rot} ${x} ${y})"/>`;
+return [
+() => { const c = '#ff5aa5'; return `<polygon points="${star(16, 50, 50, 45, 31, 0)}" fill="${c}" stroke="${c}" stroke-width="4" stroke-linejoin="round"/><circle cx="50" cy="50" r="30" fill="${c}"/>${shine(38, 36, 9, 5)}<circle cx="68" cy="64" r="3" fill="#ff9ccb"/><circle cx="30" cy="67" r="2.4" fill="#ff9ccb"/>${face(50, 52)}`; },
+() => `<g transform="rotate(-22 50 50)"><rect x="10" y="30" width="80" height="40" rx="20" fill="#9b6bff"/><circle cx="24" cy="40" r="3.4" fill="#c4a6ff"/><circle cx="76" cy="62" r="3" fill="#c4a6ff"/><circle cx="72" cy="38" r="2.2" fill="#c4a6ff"/>${shine(32, 38, 10, 4, 0)}${face(52, 51, .95, 'happy')}</g>`,
+() => `<path d="M50 12C70 10 88 28 86 49C84 71 68 89 48 87C28 85 11 69 15 48C17 29 31 14 50 12Z" fill="#26d9b0"/>${shine(34, 30, 10, 5)}<circle cx="72" cy="70" r="3.4" fill="#8ff0d8"/><circle cx="26" cy="66" r="2.6" fill="#8ff0d8"/>${face(50, 52)}`,
+() => { const c = '#ff9a3c'; let s = ''; for (let i = 0; i < 8; i++) { const a = i * Math.PI / 4, x1 = 50 + 25 * Math.cos(a), y1 = 50 + 25 * Math.sin(a), x2 = 50 + 36 * Math.cos(a), y2 = 50 + 36 * Math.sin(a), x3 = 50 + 41 * Math.cos(a), y3 = 50 + 41 * Math.sin(a); s += `<line x1="${x1.toFixed(1)}" y1="${y1.toFixed(1)}" x2="${x2.toFixed(1)}" y2="${y2.toFixed(1)}" stroke="${c}" stroke-width="5" stroke-linecap="round"/><circle cx="${x3.toFixed(1)}" cy="${y3.toFixed(1)}" r="6.5" fill="#ffc36b"/>`; } return `${s}<circle cx="50" cy="50" r="27" fill="${c}"/>${shine(39, 38, 8, 4)}${face(50, 52, .92, 'happy')}`; },
+() => { const c = '#38bdf8'; return `<path d="M40 20Q36 8 28 9M60 20Q64 8 72 9" stroke="${c}" stroke-width="4" fill="none" stroke-linecap="round"/><circle cx="28" cy="9" r="4.5" fill="#7dd3fc"/><circle cx="72" cy="9" r="4.5" fill="#7dd3fc"/><polygon points="${star(6, 50, 54, 30, 30, -90)}" fill="${c}" stroke="${c}" stroke-width="10" stroke-linejoin="round"/>${shine(38, 40, 8, 4)}${face(50, 56)}`; },
+() => `<path d="M12 66C22 28 40 28 50 48C60 68 78 68 88 32" stroke="#ffc933" stroke-width="24" stroke-linecap="round" fill="none"/><path d="M14 58C24 24 40 24 50 42" stroke="#fff" stroke-opacity=".4" stroke-width="4" stroke-linecap="round" fill="none"/>${face(48, 50, .8, 'happy')}`,
+() => { const c = '#7ed957'; return `<polygon points="${star(5, 50, 54, 38, 20, -90)}" fill="${c}" stroke="${c}" stroke-width="10" stroke-linejoin="round"/>${shine(40, 38, 7, 4)}${face(50, 56, .85)}`; },
+() => `<g fill="#7c8cff"><circle cx="32" cy="58" r="21"/><circle cx="52" cy="40" r="23"/><circle cx="70" cy="58" r="21"/><circle cx="50" cy="64" r="21"/></g>${shine(44, 30, 10, 5)}<circle cx="22" cy="66" r="3" fill="#aab4ff"/><circle cx="78" cy="48" r="2.6" fill="#aab4ff"/>${face(50, 58)}`,
+() => `<g transform="rotate(-18 50 50)"><circle cx="32" cy="52" r="25" fill="#ff6b6b"/><circle cx="68" cy="48" r="23" fill="#ff8a7a"/>${shine(24, 40, 7, 4)}${face(31, 54, .8)}${face(69, 50, .78, 'happy')}</g>`,
+() => `<path d="M50 66C34 76 66 82 48 95" stroke="#c026d3" stroke-width="5" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="42" rx="31" ry="28" fill="#e879f9"/><circle cx="20" cy="34" r="4" fill="#f5b5fc"/><circle cx="80" cy="50" r="3.2" fill="#f5b5fc"/>${shine(36, 28, 9, 5)}${face(50, 46, .95, 'happy')}`
+].map(fn => `<svg viewBox="0 0 100 100" style="width:100%;height:100%;display:block;overflow:visible;filter:drop-shadow(0 10px 12px rgba(126,34,206,.28));">${fn()}</svg>`);
+},
 buildPatternUrl(type, color, opacityPct, size) {
 const op = Math.max(0.04, Math.min(0.85, (Number(opacityPct) || 18) / 100));
 const s = Math.max(16, Math.min(96, Number(size) || 32));
@@ -9857,18 +9886,28 @@ else if (type === 'confetti') inner = `<rect x="${s*0.15}" y="${s*0.2}" width="$
 else if (type === 'bubbles') inner = `<circle cx="${s*0.32}" cy="${s*0.35}" r="${s*0.18}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="1.6"/><circle cx="${s*0.72}" cy="${s*0.7}" r="${s*0.13}" fill="none" stroke="${c}" stroke-opacity="${op*0.8}" stroke-width="1.4"/><circle cx="${s*0.75}" cy="${s*0.24}" r="${s*0.07}" fill="${c}" fill-opacity="${op*0.6}"/>`;
 else return '';
 const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${inner}</svg>`;
-return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+return `url('data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}')`;
 },
 getStickers(theme, customCartoons = []) {
-const germs = ['🦠', '🧫', '🧪', '🧬', '🫧', '🔬', '💊', '🩺'];
-const medical = ['💊', '💉', '🩺', '🏥', '🩹', '❤️‍🩹', '🧬', '🔬'];
-const shapes = ['⭐', '☁️', '🌸', '🌈', '✨', '💖', '🦋', '🍀'];
+const cuteGerms = this.getCuteGermSvgs().map(svg => ({ type: 'svg', val: svg }));
+const medical = ['💊', '💉', '🩺', '🏥', '🩹', '❤️‍🩹', '🧬', '🔬'].map(e => ({ type: 'emoji', val: e }));
+const shapes = ['⭐', '☁️', '🌸', '🌈', '✨', '💖', '🦋', '🍀'].map(e => ({ type: 'emoji', val: e }));
 const custom = (Array.isArray(customCartoons) ? customCartoons : []).map(c => ({ type: 'img', src: c.src }));
-if (theme === 'germs') return germs.map(e => ({ type: 'emoji', val: e }));
-if (theme === 'medical') return medical.map(e => ({ type: 'emoji', val: e }));
-if (theme === 'cute_shapes') return shapes.map(e => ({ type: 'emoji', val: e }));
+if (theme === 'germs') return cuteGerms;
+if (theme === 'medical') return medical;
+if (theme === 'cute_shapes') return shapes;
 if (theme === 'custom_only') return custom;
-if (theme === 'mixed') return [...custom, ...germs.map(e => ({ type: 'emoji', val: e })), ...shapes.map(e => ({ type: 'emoji', val: e }))];
+if (theme === 'mixed') {
+const maxLen = Math.max(custom.length, cuteGerms.length, medical.length, shapes.length);
+const mixed = [];
+for (let i = 0; i < maxLen; i++) {
+if (custom[i]) mixed.push(custom[i]);
+if (cuteGerms[i]) mixed.push(cuteGerms[i]);
+if (medical[i]) mixed.push(medical[i]);
+if (shapes[i]) mixed.push(shapes[i]);
+}
+return mixed;
+}
 return [];
 },
 renderHost(hostEl, cfg, isPreview = false) {
@@ -9880,27 +9919,35 @@ hostEl.style.pointerEvents = 'none';
 hostEl.style.zIndex = '0';
 if (!cfg || cfg.enabled === false) { hostEl.innerHTML = ''; return; }
 const bgGrad = cfg.bgGradientEnabled ? `linear-gradient(135deg, ${cfg.bgFrom || '#f9a8d4'}, ${cfg.bgVia || '#d8b4fe'}, ${cfg.bgTo || '#fdf4ff'})` : '';
-const patUrl = this.buildPatternUrl(cfg.patternType, cfg.patternColor, cfg.patternOpacity, cfg.patternSize);
+const patSize = Math.max(16, Math.min(96, Number(cfg.patternSize) || 32));
+const patUrl = this.buildPatternUrl(cfg.patternType, cfg.patternColor, cfg.patternOpacity, patSize);
 const imgHtml = cfg.bgImage ? `<img src="${sanitizeHTML(cfg.bgImage)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${(cfg.bgImageOpacity ?? 100)/100};filter:blur(${cfg.bgImageBlur ?? 0}px);" alt="">` : '';
 const stickers = this.getStickers(cfg.cartoonTheme, cfg.customCartoons);
-const count = Math.max(0, Math.min(12, Number(cfg.cartoonCount) || 6));
+const count = Math.max(0, Math.min(24, Number(cfg.cartoonCount) || 6));
 const sz = Math.max(36, Math.min(150, Number(cfg.cartoonSize) || 80));
 const op = Math.max(0.1, Math.min(1, (Number(cfg.cartoonOpacity) || 80) / 100));
 const durBase = cfg.cartoonSpeed === 'fast' ? 8 : (cfg.cartoonSpeed === 'normal' ? 14 : 22);
-const positions = [['6%','12%'],['82%','10%'],['12%','72%'],['80%','68%'],['45%','6%'],['4%','42%'],['88%','38%'],['52%','78%'],['25%','22%'],['70%','24%'],['28%','80%'],['66%','62%']];
+const positions = [
+['6%','12%'],['82%','10%'],['12%','72%'],['80%','68%'],['45%','6%'],['4%','42%'],
+['88%','38%'],['52%','78%'],['25%','22%'],['70%','24%'],['28%','80%'],['66%','62%'],
+['16%','32%'],['58%','14%'],['36%','66%'],['90%','80%'],['8%','86%'],['74%','46%'],
+['40%','30%'],['20%','56%'],['60%','44%'],['84%','26%'],['34%','12%'],['50%','90%']
+];
 const stickersHtml = (cfg.cartoonTheme !== 'none' && stickers.length) ? Array.from({ length: count }, (_, i) => {
 const st = stickers[i % stickers.length];
 const [lx, ty] = positions[i % positions.length];
 const anim = cfg.cartoonSpeed === 'still' ? '' : `animation: germDrift ${durBase + (i % 5) * 2}s ease-in-out -${i * 1.3}s infinite alternate; --dx:${(i%2?24:-24)}px; --dy:${(i%3?18:-18)}px; --r:${(i%2?8:-8)}deg;`;
 const content = st.type === 'img'
 ? `<img src="${sanitizeHTML(st.src)}" style="width:${sz}px;height:${sz}px;object-fit:contain;" alt="">`
+: st.type === 'svg'
+? `<div style="width:${sz}px;height:${sz}px;">${st.val}</div>`
 : `<span style="font-size:${Math.round(sz*0.62)}px;line-height:1;">${st.val}</span>`;
 return `<div style="position:absolute;left:${lx};top:${ty};opacity:${op};${anim}">${content}</div>`;
 }).join('') : '';
 hostEl.innerHTML = `
 <div style="position:absolute;inset:0;${bgGrad ? `background:${bgGrad};` : ''}"></div>
 ${imgHtml}
-${patUrl ? `<div style="position:absolute;inset:0;background-image:${patUrl};background-repeat:repeat;"></div>` : ''}
+${patUrl ? `<div style="position:absolute;inset:0;background-image:${patUrl};background-repeat:repeat;background-size:${patSize}px ${patSize}px;"></div>` : ''}
 ${stickersHtml}
 `;
 }
@@ -9911,6 +9958,8 @@ ensureBgStudioConfig();
 const bs = db.SiteThemeSettings.bgStudio;
 const authScreen = document.getElementById('authScreen');
 if (authScreen && bs.login) {
+const oldGermLayer = document.getElementById('germLayer');
+if (oldGermLayer) oldGermLayer.remove();
 let host = document.getElementById('bgStudioLoginLayer');
 if (!host) {
 host = document.createElement('div');
@@ -10041,6 +10090,7 @@ if (!hasPermission('manageBackgrounds') && !hasPermission('manageTheme')) return
 ensureBgStudioConfig();
 const cfg = getActiveBgStudioDraft();
 const customCartoons = Array.isArray(cfg.customCartoons) ? cfg.customCartoons : [];
+const hasUndo = bgStudioUndoStack.length > 0;
 
 container.innerHTML = `
 <div class="flex flex-wrap justify-between items-center gap-3">
@@ -10051,11 +10101,14 @@ container.innerHTML = `
 <p class="text-xs text-slate-500">ปรับแต่งลวดลายเรขาคณิต ตัวการ์ตูนลอยได้ หรืออัปโหลดภาพพื้นหลังแยกได้ทั้งหน้า Login และหน้าเว็บอื่นๆ พร้อมซิงก์ทุกเครื่อง</p>
 </div>
 <div class="flex flex-wrap gap-2">
-<button type="button" onclick="resetBgStudioPageConfig()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-semibold hover:bg-slate-300 transition">
-<i class="fa-solid fa-rotate-left mr-1"></i> คืนค่าหน้านี้
+<button type="button" onclick="undoBgStudioChange()" ${!hasUndo ? 'disabled' : ''} class="px-3.5 py-2 rounded-xl bg-slate-700 hover:bg-slate-800 text-white text-xs font-bold shadow transition disabled:opacity-40">
+<i class="fa-solid fa-rotate-left mr-1"></i> ย้อนกลับ (${bgStudioUndoStack.length})
 </button>
-<button type="button" onclick="copyBgStudioToAllPages()" class="px-3.5 py-2 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow transition">
-<i class="fa-solid fa-clone mr-1"></i> ใช้ชุดนี้กับทุกหน้าหลัก
+<button type="button" onclick="disableBgStudioPatternAndCartoon()" class="px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-white text-xs font-bold shadow transition">
+<i class="fa-solid fa-ban mr-1"></i> ไม่เอาลวดลาย/การ์ตูน
+</button>
+<button type="button" onclick="resetBgStudioPageConfig()" class="px-3.5 py-2 rounded-xl bg-slate-200 dark:bg-slate-700 text-xs font-semibold hover:bg-slate-300 transition">
+<i class="fa-solid fa-arrow-rotate-left mr-1"></i> คืนค่าหน้านี้
 </button>
 <button type="button" onclick="saveBgStudioConfig()" class="px-5 py-2 rounded-xl bg-fuchsia-600 hover:bg-fuchsia-700 text-white text-xs font-bold shadow transition">
 <i class="fa-solid fa-floppy-disk mr-1"></i> บันทึก & ซิงก์ทุกเครื่อง
@@ -10079,18 +10132,29 @@ ${BG_STUDIO_PAGE_TABS.map(tab => `
 <div class="custom-card bg-white dark:bg-slate-800 p-5 border border-slate-100 dark:border-slate-700 shadow-sm space-y-3">
 <label class="flex items-center justify-between cursor-pointer">
 <span class="font-bold text-sm text-fuchsia-900 dark:text-fuchsia-300">เปิดใช้งานพื้นหลัง/ลวดลายสำหรับหน้านี้</span>
-<input type="checkbox" id="bgStEnabled" ${cfg.enabled !== false ? 'checked' : ''} onchange="updateBgStudioLivePreview()" class="w-5 h-5 accent-fuchsia-600 rounded">
+<input type="checkbox" id="bgStEnabled" ${cfg.enabled !== false ? 'checked' : ''} onchange="pushBgStudioUndoSnapshot(); updateBgStudioLivePreview()" class="w-5 h-5 accent-fuchsia-600 rounded">
 </label>
 
 <div class="pt-2 border-t dark:border-slate-700 space-y-2">
 <label class="flex items-center gap-2 font-bold">
-<input type="checkbox" id="bgStGradOn" ${cfg.bgGradientEnabled ? 'checked' : ''} onchange="updateBgStudioLivePreview()" class="w-4 h-4 accent-fuchsia-600 rounded">
+<input type="checkbox" id="bgStGradOn" ${cfg.bgGradientEnabled ? 'checked' : ''} onchange="pushBgStudioUndoSnapshot(); updateBgStudioLivePreview()" class="w-4 h-4 accent-fuchsia-600 rounded">
 ใช้สีพื้นหลังไล่ระดับ (Gradient)
 </label>
 <div class="grid grid-cols-3 gap-2">
 <div><label class="block mb-1 text-[11px]">สีที่ 1</label><input type="color" id="bgStFrom" value="${cfg.bgFrom || '#f9a8d4'}" oninput="updateBgStudioLivePreview()" class="w-full h-8 rounded cursor-pointer"></div>
 <div><label class="block mb-1 text-[11px]">สีที่ 2</label><input type="color" id="bgStVia" value="${cfg.bgVia || '#d8b4fe'}" oninput="updateBgStudioLivePreview()" class="w-full h-8 rounded cursor-pointer"></div>
 <div><label class="block mb-1 text-[11px]">สีที่ 3</label><input type="color" id="bgStTo" value="${cfg.bgTo || '#fdf4ff'}" oninput="updateBgStudioLivePreview()" class="w-full h-8 rounded cursor-pointer"></div>
+</div>
+<div class="pt-1 space-y-1.5">
+<div class="text-[11px] font-bold text-slate-600 dark:text-slate-300">เลือกชุดโทนสีสำเร็จรูป:</div>
+<div class="flex flex-wrap gap-1.5">
+${BG_STUDIO_COLOR_TONES.map((tone, idx) => `
+<button type="button" onclick="applyBgStudioColorTonePreset(${idx})" class="flex items-center gap-1.5 px-2.5 py-1 rounded-full border border-slate-200 dark:border-slate-600 bg-slate-50 dark:bg-slate-900 hover:scale-105 transition text-[11px] font-semibold">
+<span class="w-3.5 h-3.5 rounded-full border border-black/10" style="background:linear-gradient(135deg, ${tone.from}, ${tone.via}, ${tone.to})"></span>
+${tone.name}
+</button>
+`).join('')}
+</div>
 </div>
 </div>
 </div>
@@ -10099,13 +10163,13 @@ ${BG_STUDIO_PAGE_TABS.map(tab => `
 <div class="custom-card bg-white dark:bg-slate-800 p-5 border border-slate-100 dark:border-slate-700 shadow-sm space-y-2.5">
 <div class="flex justify-between items-center">
 <span class="font-bold text-sm text-blue-900 dark:text-blue-300"><i class="fa-solid fa-image mr-1"></i> ภาพพื้นหลัง (Upload / URL)</span>
-${cfg.bgImage ? `<button type="button" onclick="clearBgStudioImage()" class="text-rose-600 font-bold hover:underline"><i class="fa-solid fa-trash-can"></i> ลบภาพ</button>` : ''}
+${cfg.bgImage ? `<button type="button" onclick="pushBgStudioUndoSnapshot(); clearBgStudioImage()" class="text-rose-600 font-bold hover:underline"><i class="fa-solid fa-trash-can"></i> ลบภาพ</button>` : ''}
 </div>
 <div class="flex gap-1.5">
 <input id="bgStImgUrl" type="text" value="${sanitizeHTML(cfg.bgImage || '')}" oninput="updateBgStudioLivePreview()" placeholder="วาง URL รูปภาพ หรือกดอัปโหลด" class="flex-1 px-3 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900">
 <label class="px-3 py-2 rounded-xl bg-blue-600 hover:bg-blue-700 text-white font-bold cursor-pointer shrink-0">
 <i class="fa-solid fa-upload mr-1"></i> อัปโหลด
-<input type="file" accept="image/*" class="hidden" onchange="onBgStudioImageUpload(this)">
+<input type="file" accept="image/*" class="hidden" onchange="pushBgStudioUndoSnapshot(); onBgStudioImageUpload(this)">
 </label>
 </div>
 <div class="grid grid-cols-2 gap-3 pt-1">
@@ -10122,11 +10186,11 @@ ${cfg.bgImage ? `<button type="button" onclick="clearBgStudioImage()" class="tex
 
 <!-- ลวดลายพื้นหลัง SVG -->
 <div class="custom-card bg-white dark:bg-slate-800 p-5 border border-slate-100 dark:border-slate-700 shadow-sm space-y-2.5">
-<div class="font-bold text-sm text-emerald-800 dark:text-emerald-300"><i class="fa-solid fa-border-all mr-1"></i> ลวดลายพื้นหลัง (SVG Patterns)</div>
+<div class="font-bold text-sm text-emerald-800 dark:text-emerald-300"><i class="fa-solid fa-border-all mr-1"></i> ลวดลายพื้นหลัง (SVG Patterns - 14 ลาย)</div>
 <div class="grid grid-cols-2 gap-2">
 <div>
 <label class="block mb-1 text-[11px]">เลือกลวดลาย</label>
-<select id="bgStPatType" onchange="updateBgStudioLivePreview()" class="w-full px-2.5 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900">
+<select id="bgStPatType" onchange="pushBgStudioUndoSnapshot(); updateBgStudioLivePreview()" class="w-full px-2.5 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900">
 <option value="none" ${cfg.patternType === 'none' ? 'selected' : ''}>ไม่ใส่ลวดลาย</option>
 <option value="dots" ${cfg.patternType === 'dots' ? 'selected' : ''}>ลายจุดน่ารัก (Polka Dots)</option>
 <option value="grid" ${cfg.patternType === 'grid' ? 'selected' : ''}>ลายตาราง (Grid)</option>
@@ -10135,11 +10199,18 @@ ${cfg.bgImage ? `<button type="button" onclick="clearBgStudioImage()" class="tex
 <option value="hex" ${cfg.patternType === 'hex' ? 'selected' : ''}>ลายรังผึ้ง (Hexagon)</option>
 <option value="cross" ${cfg.patternType === 'cross' ? 'selected' : ''}>ลายกากบาทการแพทย์ (Cross)</option>
 <option value="hearts" ${cfg.patternType === 'hearts' ? 'selected' : ''}>ลายหัวใจ (Hearts)</option>
+<option value="diamonds" ${cfg.patternType === 'diamonds' ? 'selected' : ''}>ลายเพชรข้าวหลามตัด (Diamonds)</option>
+<option value="triangles" ${cfg.patternType === 'triangles' ? 'selected' : ''}>ลายสามเหลี่ยม (Triangles)</option>
+<option value="stars" ${cfg.patternType === 'stars' ? 'selected' : ''}>ลายดาว (Stars)</option>
+<option value="checker" ${cfg.patternType === 'checker' ? 'selected' : ''}>ลายหมากรุก (Checker)</option>
+<option value="zigzag" ${cfg.patternType === 'zigzag' ? 'selected' : ''}>ลายซิกแซก (Zigzag)</option>
+<option value="confetti" ${cfg.patternType === 'confetti' ? 'selected' : ''}>ลายคอนเฟตติ (Confetti)</option>
+<option value="bubbles" ${cfg.patternType === 'bubbles' ? 'selected' : ''}>ลายฟองสบู่ (Bubbles)</option>
 </select>
 </div>
 <div>
 <label class="block mb-1 text-[11px]">สีลวดลาย</label>
-<input type="color" id="bgStPatColor" value="${cfg.patternColor || '#6366f1'}" oninput="updateBgStudioLivePreview()" class="w-full h-9 rounded-xl cursor-pointer">
+<input type="color" id="bgStPatColor" value="${cfg.patternColor || '#a855f7'}" oninput="updateBgStudioLivePreview()" class="w-full h-9 rounded-xl cursor-pointer">
 </div>
 </div>
 <div class="grid grid-cols-2 gap-3">
@@ -10160,7 +10231,7 @@ ${cfg.bgImage ? `<button type="button" onclick="clearBgStudioImage()" class="tex
 <div class="grid grid-cols-2 gap-2">
 <div>
 <label class="block mb-1 text-[11px]">ชุดตัวการ์ตูน</label>
-<select id="bgStCartoonTheme" onchange="updateBgStudioLivePreview()" class="w-full px-2.5 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900">
+<select id="bgStCartoonTheme" onchange="pushBgStudioUndoSnapshot(); updateBgStudioLivePreview()" class="w-full px-2.5 py-2 rounded-xl border dark:border-slate-700 dark:bg-slate-900">
 <option value="none" ${cfg.cartoonTheme === 'none' ? 'selected' : ''}>ไม่แสดงตัวการ์ตูน</option>
 <option value="germs" ${cfg.cartoonTheme === 'germs' ? 'selected' : ''}>🦠 เชื้อโรคน่ารัก (10 แบบ)</option>
 <option value="medical" ${cfg.cartoonTheme === 'medical' ? 'selected' : ''}>💊 การ์ตูนการแพทย์ & เภสัช</option>
@@ -10182,7 +10253,7 @@ ${cfg.bgImage ? `<button type="button" onclick="clearBgStudioImage()" class="tex
 <div class="grid grid-cols-3 gap-2">
 <div>
 <label class="block mb-0.5 text-[11px]">จำนวน: <span id="lblBgStCount">${cfg.cartoonCount ?? 6}</span></label>
-<input type="range" id="bgStCount" min="1" max="12" value="${cfg.cartoonCount ?? 6}" oninput="document.getElementById('lblBgStCount').textContent=this.value; updateBgStudioLivePreview()" class="w-full accent-amber-500">
+<input type="range" id="bgStCount" min="1" max="24" value="${cfg.cartoonCount ?? 6}" oninput="document.getElementById('lblBgStCount').textContent=this.value; updateBgStudioLivePreview()" class="w-full accent-amber-500">
 </div>
 <div>
 <label class="block mb-0.5 text-[11px]">ขนาด: <span id="lblBgStSize">${cfg.cartoonSize ?? 80}px</span></label>
@@ -10216,7 +10287,7 @@ ${customCartoons.map((c, idx) => `
 </div>
 
 <!-- พรีวิวสดด้านขวา -->
-<div class="xl:col-span-7 space-y-3">
+<div class="xl:col-span-7 space-y-4">
 <div class="custom-card bg-white dark:bg-slate-800 p-4 border border-slate-100 dark:border-slate-700 shadow-sm space-y-2">
 <div class="flex justify-between items-center">
 <span class="font-bold text-sm text-slate-700 dark:text-slate-200"><i class="fa-solid fa-eye text-fuchsia-600 mr-1.5"></i>ตัวอย่างแสดงผลจริง (${BG_STUDIO_PAGE_TABS.find(x => x.key === bgStudioActiveTab)?.label || bgStudioActiveTab})</span>
@@ -10231,6 +10302,25 @@ ${customCartoons.map((c, idx) => `
 <div class="font-extrabold text-base text-slate-800 dark:text-white">${bgStudioActiveTab === 'login' ? 'ตัวอย่างหน้าเข้าสู่ระบบ' : 'ตัวอย่างการ์ดเนื้อหา'}</div>
 <p class="text-[11px] text-slate-600 dark:text-slate-300">ข้อความและการ์ดจะลอยอยู่ด้านหน้าลวดลายและตัวการ์ตูนอย่างชัดเจน</p>
 </div>
+</div>
+</div>
+
+<!-- นำไปใช้กับหลายหน้าพร้อมกัน -->
+<div class="custom-card bg-white dark:bg-slate-800 p-4 border border-slate-100 dark:border-slate-700 shadow-sm space-y-3">
+<div class="flex flex-wrap justify-between items-center gap-2">
+<span class="font-bold text-sm text-indigo-900 dark:text-indigo-300"><i class="fa-solid fa-layer-group mr-1.5"></i>เลือกหน้าที่ต้องการนำพื้นหลังชุดนี้ไปใช้</span>
+<button type="button" onclick="applyBgStudioToSelectedPages()" class="px-4 py-1.5 rounded-xl bg-indigo-600 hover:bg-indigo-700 text-white text-xs font-bold shadow transition">
+<i class="fa-solid fa-check-double mr-1"></i> นำไปใช้กับหน้าที่เลือก
+</button>
+</div>
+<div class="grid grid-cols-2 sm:grid-cols-3 gap-2">
+${BG_STUDIO_PAGE_TABS.map(tab => `
+<label class="flex items-center gap-2 p-2.5 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50 dark:bg-slate-900/50 cursor-pointer hover:border-indigo-300">
+<input type="checkbox" class="bgStTargetPageChk w-4 h-4 accent-indigo-600 rounded" value="${tab.key}" ${tab.key === bgStudioActiveTab ? 'checked' : ''}>
+<i class="fa-solid ${tab.icon} text-slate-500"></i>
+<span class="font-semibold">${tab.label}</span>
+</label>
+`).join('')}
 </div>
 </div>
 </div>
