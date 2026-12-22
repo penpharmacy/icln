@@ -1082,6 +1082,7 @@ adminRegConfig: "จัดการแผนก & วิชาชีพ",
 manageUsers: "จัดการผู้ใช้ & สิทธิ์ (Admin)",
 adminPermissions: "กำหนดสิทธิ์การแก้ไข/เพิ่มลด",
 adminThemeSettings: "ปรับแต่งเว็บแอป / สี / โลโก้ / Supabase",
+bgStudio: "สตูดิโอพื้นหลัง & การ์ตูน",
 adminDB: "🗄️ ฐานข้อมูลเบื้องหลัง (Admin)",
 systemArchitecture: "โครงสร้างระบบ (Admin Only)"
 },
@@ -1095,6 +1096,7 @@ adminRegConfig: "fa-hospital",
 manageUsers: "fa-user-gear",
 adminPermissions: "fa-key",
 adminThemeSettings: "fa-palette",
+bgStudio: "fa-wand-magic-sparkles",
 adminDB: "fa-database",
 systemArchitecture: "fa-code-branch"
 },
@@ -1189,7 +1191,7 @@ CourseCertDesigns: {},
 SavedCertTemplates: [],
 SavedCertLogos: [],
 RolePermissions: {
-Admin: ['manageCourses', 'manageQuiz', 'designCert', 'manageDeptProf', 'viewLeaderboard', 'broadcastNotif', 'editDashboard', 'manageUsers', 'manageTheme', 'viewDB'],
+Admin: ['manageCourses', 'manageQuiz', 'designCert', 'manageDeptProf', 'viewLeaderboard', 'broadcastNotif', 'editDashboard', 'manageUsers', 'manageTheme', 'manageBackgrounds', 'viewDB'],
 Examiner: ['manageCourses', 'manageQuiz', 'designCert', 'manageDeptProf', 'viewLeaderboard'],
 Teacher: ['manageCourses', 'designCert', 'viewLeaderboard'],
 Student: []
@@ -3412,9 +3414,12 @@ const items = [
 { id: 'manageUsers', icon: mIcons.manageUsers, label: mLabels.manageUsers, perm: 'manageUsers' },
 { id: 'adminPermissions', icon: mIcons.adminPermissions, label: mLabels.adminPermissions, perm: 'manageUsers' },
 { id: 'adminThemeSettings', icon: mIcons.adminThemeSettings, label: mLabels.adminThemeSettings, perm: 'manageTheme' },
+{ id: 'bgStudio', icon: mIcons.bgStudio || 'fa-wand-magic-sparkles', label: mLabels.bgStudio || 'สตูดิโอพื้นหลัง & การ์ตูน', perm: 'manageBackgrounds' },
 { id: 'adminDB', icon: mIcons.adminDB, label: mLabels.adminDB, perm: 'viewDB' },
 { id: 'systemArchitecture', icon: mIcons.systemArchitecture, label: mLabels.systemArchitecture, perm: 'viewDB' }
 ];
+
+
 
 const menuEl = document.getElementById('sidebarMenuContainer');
 menuEl.innerHTML = items
@@ -3437,6 +3442,7 @@ adminRegConfig: 'manageDeptProf',
 manageUsers: 'manageUsers',
 adminPermissions: 'manageUsers',
 adminThemeSettings: 'manageTheme',
+bgStudio: 'manageBackgrounds',
 adminDB: 'viewDB',
 systemArchitecture: 'viewDB'
 };
@@ -3464,10 +3470,12 @@ else if (viewId === 'manageLessons') renderManageLessonsView(container);
 else if (viewId === 'manageUsers') renderManageUsersView(container);
 else if (viewId === 'adminPermissions') renderAdminPermissionsView(container);
 else if (viewId === 'adminThemeSettings') renderAdminThemeSettingsView(container);
+else if (viewId === 'bgStudio') renderBgStudioView(container);
 else if (viewId === 'adminRegConfig') renderAdminRegConfigView(container);
 else if (viewId === 'certDesigner') renderCertDesignerView(container);
 else if (viewId === 'adminDB') renderAdminDBView(container);
 else if (viewId === 'systemArchitecture') renderArchitectureGuideView(container);
+applyBgStudioForCurrentContext();
 }
 
 // ==================== HELPER: MULTI-PROFESSION MATCHING ====================
@@ -8629,6 +8637,7 @@ const SYSTEM_PERMISSION_DEFS = [
 { key: 'editDashboard', label: 'ปรับแต่งการ์ดและแผนภูมิบนแดชบอร์ด', icon: 'fa-sliders' },
 { key: 'manageUsers', label: 'จัดการบัญชีผู้ใช้และกำหนดสิทธิ์', icon: 'fa-user-gear' },
 { key: 'manageTheme', label: 'แก้ไขฟอนต์ ข้อความ และธีมทุกหน้า', icon: 'fa-font' },
+{ key: 'manageBackgrounds', label: 'สร้างลวดลาย ตัวการ์ตูน และภาพพื้นหลัง', icon: 'fa-wand-magic-sparkles' },
 { key: 'viewDB', label: 'เข้าถึงฐานข้อมูลเบื้องหลัง (Admin DB)', icon: 'fa-database' }
 ];
 
@@ -9781,6 +9790,143 @@ container.innerHTML = `
 `;
 }
 // ==================== VIEW 14: ADMIN BACKGROUND & CARTOON STUDIO ====================
+function createDefaultBgPageConfig(overrides = {}) {
+return {
+enabled: false,
+bgGradientEnabled: false,
+bgFrom: '#f9a8d4',
+bgVia: '#d8b4fe',
+bgTo: '#fdf4ff',
+bgImage: '',
+bgImageOpacity: 100,
+bgImageBlur: 0,
+patternType: 'none',
+patternColor: '#a855f7',
+patternOpacity: 18,
+patternSize: 32,
+cartoonTheme: 'none',
+cartoonSpeed: 'slow',
+cartoonCount: 6,
+cartoonSize: 80,
+cartoonOpacity: 80,
+customCartoons: [],
+...overrides
+};
+}
+
+const DEFAULT_BG_STUDIO_CONFIG = {
+login: createDefaultBgPageConfig({ enabled: true, bgGradientEnabled: true, cartoonTheme: 'germs', cartoonCount: 10 }),
+global: createDefaultBgPageConfig(),
+dashboard: createDefaultBgPageConfig(),
+classroom: createDefaultBgPageConfig(),
+certificates: createDefaultBgPageConfig(),
+leaderboard: createDefaultBgPageConfig()
+};
+
+function ensureBgStudioConfig() {
+if (!db.SiteThemeSettings) db.SiteThemeSettings = {};
+if (!db.SiteThemeSettings.bgStudio || typeof db.SiteThemeSettings.bgStudio !== 'object') {
+db.SiteThemeSettings.bgStudio = JSON.parse(JSON.stringify(DEFAULT_BG_STUDIO_CONFIG));
+}
+Object.keys(DEFAULT_BG_STUDIO_CONFIG).forEach(k => {
+if (!db.SiteThemeSettings.bgStudio[k]) {
+db.SiteThemeSettings.bgStudio[k] = JSON.parse(JSON.stringify(DEFAULT_BG_STUDIO_CONFIG[k]));
+}
+});
+}
+
+const BG_CARTOON_ENGINE = {
+buildPatternUrl(type, color, opacityPct, size) {
+const op = Math.max(0.04, Math.min(0.85, (Number(opacityPct) || 18) / 100));
+const s = Math.max(16, Math.min(96, Number(size) || 32));
+const c = color || '#a855f7';
+let inner = '';
+if (type === 'dots') inner = `<circle cx="${s/2}" cy="${s/2}" r="${Math.max(2, s*0.12)}" fill="${c}" fill-opacity="${op}"/>`;
+else if (type === 'grid') inner = `<path d="M ${s} 0 L 0 0 0 ${s}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="1"/>`;
+else if (type === 'stripes') inner = `<path d="M0 ${s} L${s} 0 M-${s/4} ${s/4} L${s/4} -${s/4} M${s*0.75} ${s*1.25} L${s*1.25} ${s*0.75}" stroke="${c}" stroke-opacity="${op}" stroke-width="2"/>`;
+else if (type === 'waves') inner = `<path d="M0 ${s/2} Q${s/4} ${s*0.15} ${s/2} ${s/2} T${s} ${s/2}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="2"/>`;
+else if (type === 'hex') inner = `<polygon points="${s/2},2 ${s-2},${s*0.28} ${s-2},${s*0.72} ${s/2},${s-2} 2,${s*0.72} 2,${s*0.28}" fill="none" stroke="${c}" stroke-opacity="${op}" stroke-width="1.2"/>`;
+else if (type === 'cross') inner = `<path d="M${s/2} ${s*0.25} V${s*0.75} M${s*0.25} ${s/2} H${s*0.75}" stroke="${c}" stroke-opacity="${op}" stroke-width="2" stroke-linecap="round"/>`;
+else if (type === 'hearts') inner = `<path d="M${s/2} ${s*0.72} C${s*0.2} ${s*0.5} ${s*0.2} ${s*0.22} ${s*0.38} ${s*0.28} C${s*0.46} ${s*0.3} ${s*0.5} ${s*0.38} ${s*0.5} ${s*0.38} C${s*0.5} ${s*0.38} ${s*0.54} ${s*0.3} ${s*0.62} ${s*0.28} C${s*0.8} ${s*0.22} ${s*0.8} ${s*0.5} ${s/2} ${s*0.72} Z" fill="${c}" fill-opacity="${op}"/>`;
+else return '';
+const svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${s}" height="${s}" viewBox="0 0 ${s} ${s}">${inner}</svg>`;
+return `url("data:image/svg+xml;charset=utf-8,${encodeURIComponent(svg)}")`;
+},
+getStickers(theme, customCartoons = []) {
+const germs = ['🦠', '🧫', '🧪', '🧬', '🫧', '🔬', '💊', '🩺'];
+const medical = ['💊', '💉', '🩺', '🏥', '🩹', '❤️‍🩹', '🧬', '🔬'];
+const shapes = ['⭐', '☁️', '🌸', '🌈', '✨', '💖', '🦋', '🍀'];
+const custom = (Array.isArray(customCartoons) ? customCartoons : []).map(c => ({ type: 'img', src: c.src }));
+if (theme === 'germs') return germs.map(e => ({ type: 'emoji', val: e }));
+if (theme === 'medical') return medical.map(e => ({ type: 'emoji', val: e }));
+if (theme === 'cute_shapes') return shapes.map(e => ({ type: 'emoji', val: e }));
+if (theme === 'custom_only') return custom;
+if (theme === 'mixed') return [...custom, ...germs.map(e => ({ type: 'emoji', val: e })), ...shapes.map(e => ({ type: 'emoji', val: e }))];
+return [];
+},
+renderHost(hostEl, cfg, isPreview = false) {
+if (!hostEl) return;
+hostEl.style.position = 'absolute';
+hostEl.style.inset = '0';
+hostEl.style.overflow = 'hidden';
+hostEl.style.pointerEvents = 'none';
+hostEl.style.zIndex = isPreview ? '0' : '1';
+if (!cfg || cfg.enabled === false) { hostEl.innerHTML = ''; return; }
+const bgGrad = cfg.bgGradientEnabled ? `linear-gradient(135deg, ${cfg.bgFrom || '#f9a8d4'}, ${cfg.bgVia || '#d8b4fe'}, ${cfg.bgTo || '#fdf4ff'})` : '';
+const patUrl = this.buildPatternUrl(cfg.patternType, cfg.patternColor, cfg.patternOpacity, cfg.patternSize);
+const imgHtml = cfg.bgImage ? `<img src="${sanitizeHTML(cfg.bgImage)}" style="position:absolute;inset:0;width:100%;height:100%;object-fit:cover;opacity:${(cfg.bgImageOpacity ?? 100)/100};filter:blur(${cfg.bgImageBlur ?? 0}px);" alt="">` : '';
+const stickers = this.getStickers(cfg.cartoonTheme, cfg.customCartoons);
+const count = Math.max(0, Math.min(12, Number(cfg.cartoonCount) || 6));
+const sz = Math.max(36, Math.min(150, Number(cfg.cartoonSize) || 80));
+const op = Math.max(0.1, Math.min(1, (Number(cfg.cartoonOpacity) || 80) / 100));
+const durBase = cfg.cartoonSpeed === 'fast' ? 8 : (cfg.cartoonSpeed === 'normal' ? 14 : 22);
+const positions = [['6%','12%'],['82%','10%'],['12%','72%'],['80%','68%'],['45%','6%'],['4%','42%'],['88%','38%'],['52%','78%'],['25%','22%'],['70%','24%'],['28%','80%'],['66%','62%']];
+const stickersHtml = (cfg.cartoonTheme !== 'none' && stickers.length) ? Array.from({ length: count }, (_, i) => {
+const st = stickers[i % stickers.length];
+const [lx, ty] = positions[i % positions.length];
+const anim = cfg.cartoonSpeed === 'still' ? '' : `animation: germDrift ${durBase + (i % 5) * 2}s ease-in-out -${i * 1.3}s infinite alternate; --dx:${(i%2?24:-24)}px; --dy:${(i%3?18:-18)}px; --r:${(i%2?8:-8)}deg;`;
+const content = st.type === 'img'
+? `<img src="${sanitizeHTML(st.src)}" style="width:${sz}px;height:${sz}px;object-fit:contain;" alt="">`
+: `<span style="font-size:${Math.round(sz*0.62)}px;line-height:1;">${st.val}</span>`;
+return `<div style="position:absolute;left:${lx};top:${ty};opacity:${op};${anim}">${content}</div>`;
+}).join('') : '';
+hostEl.innerHTML = `
+<div style="position:absolute;inset:0;${bgGrad ? `background:${bgGrad};` : ''}"></div>
+${imgHtml}
+${patUrl ? `<div style="position:absolute;inset:0;background-image:${patUrl};background-repeat:repeat;"></div>` : ''}
+${stickersHtml}
+`;
+}
+};
+
+function applyBgStudioForCurrentContext() {
+ensureBgStudioConfig();
+const bs = db.SiteThemeSettings.bgStudio;
+const authScreen = document.getElementById('authScreen');
+if (authScreen && bs.login) {
+let host = document.getElementById('bgStudioLoginLayer');
+if (!host) {
+host = document.createElement('div');
+host.id = 'bgStudioLoginLayer';
+authScreen.insertBefore(host, authScreen.firstChild);
+}
+BG_CARTOON_ENGINE.renderHost(host, bs.login, false);
+}
+const mainEl = document.getElementById('mainViewContent');
+if (mainEl) {
+mainEl.style.position = 'relative';
+const pageCfg = (bs[currentView] && bs[currentView].enabled) ? bs[currentView] : bs.global;
+let mainHost = document.getElementById('bgStudioMainLayer');
+if (!mainHost) {
+mainHost = document.createElement('div');
+mainHost.id = 'bgStudioMainLayer';
+mainEl.parentElement.style.position = 'relative';
+mainEl.parentElement.insertBefore(mainHost, mainEl);
+}
+BG_CARTOON_ENGINE.renderHost(mainHost, pageCfg, false);
+}
+}
+
 let bgStudioActiveTab = 'login';
 
 const BG_STUDIO_PAGE_TABS = [
