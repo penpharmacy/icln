@@ -40,7 +40,9 @@ fontFamily: { sans: ['Noto Sans Thai', 'sans-serif'] }
 --app-font: 'Noto Sans Thai', sans-serif;
 --app-font-scale: 100%;
 --app-card-radius: 1.5rem;
---app-primary-btn: #15803d;
+--app-primary-btn: #db2777;
+--app-sidebar-from: #a21caf;
+--app-sidebar-to: #7c3aed;
 }
 body {
 font-family: var(--app-font);
@@ -49,14 +51,12 @@ transition: background-color 0.25s, color 0.25s;
 }
 .sidebar-link { transition: all 0.2s ease; }
 .sidebar-link.active {
-background: linear-gradient(90deg, var(--app-sidebar-from, #14532d) 0%, var(--app-sidebar-to, #16a34a) 100%);
+background: linear-gradient(90deg, var(--app-sidebar-from, #a21caf) 0%, var(--app-sidebar-to, #7c3aed) 100%);
 color: #ffffff !important;
-box-shadow: 0 4px 12px rgba(22, 163, 74, 0.25);
+box-shadow: 0 4px 12px rgba(162, 28, 175, 0.28);
 }
 .custom-card { border-radius: var(--app-card-radius); }
-.cert-el-selected { outline: 2px dashed #15803d !important; outline-offset: 4px; }
-::-webkit-scrollbar { width: 6px; height: 6px; }
-::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 9999px; }
+.cert-el-selected { outline: 2px dashed #db2777 !important; outline-offset: 4px; }
 .dark ::-webkit-scrollbar-thumb { background: #475569; }
 
 /* โหมดมืด (Dark Mode) คอนทราสต์สูงชัดเจนทั้งข้อความ เนื้อหา ตาราง และรูปภาพ */
@@ -241,11 +241,11 @@ color: #ffffff !important;
 <div id="authScreen" class="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-pink-300 via-purple-200 to-white transition-all bg-cover bg-center">
 <div id="authCard" class="max-w-md w-full bg-white dark:bg-slate-800 rounded-3xl shadow-2xl p-6 sm:p-8 animate__animated animate__fadeInUp">
 <div class="text-center mb-6">
-<div id="authLogoBox" class="w-16 h-16 rounded-2xl bg-emerald-50 dark:bg-slate-700 text-emerald-700 flex items-center justify-center mx-auto mb-3 shadow-inner overflow-hidden">
+<div id="authLogoBox" class="w-16 h-16 rounded-2xl bg-pink-50 dark:bg-slate-700 text-pink-600 flex items-center justify-center mx-auto mb-3 shadow-inner overflow-hidden">
 <i id="authLogoIcon" class="fa-solid fa-capsules text-3xl"></i>
 <img id="authLogoImg" src="" class="hidden w-full h-full object-cover" alt="Logo">
 </div>
-<h1 id="authMainTitle" class="text-2xl font-extrabold text-emerald-800 dark:text-emerald-400">E-Learning IC</h1>
+<h1 id="authMainTitle" class="text-2xl font-extrabold text-pink-600 dark:text-fuchsia-300">E-Learning IC</h1>
 <p id="authSubTitle" class="text-xs text-slate-500 dark:text-slate-400 mt-1">เข้าสู่ระบบเพื่อเริ่มการเรียนรู้</p>
 </div>
 
@@ -268,7 +268,7 @@ color: #ffffff !important;
 </button>
 </div>
 </div>
-<button type="submit" id="btnLoginSubmit" class="w-full py-3 rounded-xl bg-emerald-700 hover:bg-emerald-800 text-white font-bold text-sm shadow-lg shadow-emerald-700/25 transition flex items-center justify-center gap-2">
+<button type="submit" id="btnLoginSubmit" class="w-full py-3 rounded-xl bg-gradient-to-r from-pink-600 to-violet-600 hover:brightness-105 text-white font-bold text-sm shadow-lg shadow-pink-600/25 transition flex items-center justify-center gap-2">
 <i id="btnLoginIcon" class="fa-solid fa-right-to-bracket"></i> <span id="txtBtnLogin">เข้าสู่ระบบ</span>
 </button>
 </form>
@@ -276,7 +276,7 @@ color: #ffffff !important;
 <div class="pt-4 border-t border-slate-100 dark:border-slate-700 text-center">
 <div class="text-xs text-slate-500">
 <span id="txtNoAccountPrompt">ยังไม่มีบัญชีผู้ใช้งาน?</span>
-<button type="button" id="btnRegisterSwitchLink" onclick="switchAuthView('register')" class="text-emerald-700 font-bold hover:underline ml-1">
+<button type="button" id="btnRegisterSwitchLink" onclick="switchAuthView('register')" class="text-pink-600 font-bold hover:underline ml-1">
 <i class="fa-solid fa-user-plus"></i> <span id="txtRegisterLinkLabel">ลงทะเบียนสมาชิกใหม่</span>
 </button>
 </div>
@@ -346,29 +346,21 @@ color: #ffffff !important;
 <button onclick="toggleMobileSidebar()" class="lg:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-700">
 <i class="fa-solid fa-bars text-lg"></i>
 </button>
-<div id="navBrandLogoBox" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-emerald-900 to-emerald-500 text-white flex items-center justify-center shadow overflow-hidden">
+<div id="navBrandLogoBox" class="w-10 h-10 rounded-xl bg-gradient-to-tr from-fuchsia-700 to-violet-600 text-white flex items-center justify-center shadow overflow-hidden">
 <i id="navBrandLogoIcon" class="fa-solid fa-capsules"></i>
 <img id="navBrandLogoImg" src="" class="hidden w-full h-full object-cover" alt="Brand">
 </div>
 <div>
-<div id="navBrandTitle" class="font-bold text-emerald-900 dark:text-white leading-tight">E-Learning IC</div>
+<div id="navBrandTitle" class="font-bold text-fuchsia-900 dark:text-white leading-tight">E-Learning IC</div>
 <div id="navBrandSub" class="text-[11px] text-slate-500 dark:text-slate-400">Hospital Digital Training Platform</div>
 </div>
 </div>
 
 <div class="flex items-center gap-2 sm:gap-3">
-<button onclick="syncAllDataWithGoogleSheet(true)" id="gsSyncStatusBtn" class="flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 border border-emerald-200 dark:border-slate-600 hover:bg-emerald-100 transition" title="คลิกเพื่อซิงก์ข้อมูลกับ Supabase ทันที">
+<button onclick="syncAllDataWithGoogleSheet(true)" id="gsSyncStatusBtn" class="hidden items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl bg-fuchsia-50 dark:bg-slate-700 text-fuchsia-700 dark:text-fuchsia-300 border border-fuchsia-200 dark:border-slate-600 hover:bg-fuchsia-100 transition" title="คลิกเพื่อซิงก์ข้อมูลกับ Supabase ทันที">
 <i class="fa-solid fa-cloud-arrow-up"></i>
 <span id="gsSyncStatusText" class="hidden sm:inline">Supabase Ready</span>
 </button>
-
-<div id="professionStatusBox" class="hidden sm:flex items-center gap-1.5 text-xs font-semibold px-3 py-1.5 rounded-xl bg-emerald-50 dark:bg-slate-700 text-emerald-800 dark:text-emerald-200 border border-emerald-200 dark:border-slate-600">
-<i class="fa-solid fa-user-doctor"></i>
-<span id="currentUserProfessionBadge">ไม่ได้ระบุวิชาชีพ</span>
-<button id="btnRequestProfChange" type="button" onclick="openRequestProfessionChangeModal()" class="ml-1.5 px-2 py-0.5 rounded-lg bg-amber-500 hover:bg-amber-600 text-white text-[10px] font-bold transition" title="ส่งคำขอแก้ไขสายวิชาชีพไปยังผู้ดูแลระบบ">
-ขอแก้ไข
-</button>
-</div>
 
 <button onclick="toggleDarkMode()" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-slate-600 dark:text-amber-400 hover:scale-105 transition" title="สลับโหมดมืด/สว่าง">
 <i id="darkModeIcon" class="fa-solid fa-moon"></i>
@@ -414,12 +406,12 @@ color: #ffffff !important;
 <div class="flex-1 flex overflow-hidden">
 <aside id="sidebarPanel" class="fixed lg:static inset-y-0 left-0 z-20 w-64 bg-white dark:bg-slate-800 border-r border-slate-200 dark:border-slate-700 p-4 flex flex-col justify-between transform -translate-x-full lg:translate-x-0 transition-transform duration-300 overflow-y-auto">
 <div class="space-y-1 mt-12 lg:mt-0" id="sidebarMenuContainer"></div>
-<div id="sidebarFooterBanner" class="mt-6 p-3.5 rounded-2xl bg-gradient-to-br from-emerald-900 to-emerald-700 text-white text-xs space-y-1.5">
+<div id="sidebarFooterBanner" class="hidden mt-6 p-3.5 rounded-2xl bg-gradient-to-br from-fuchsia-700 to-violet-600 text-white text-xs space-y-1.5">
 <div class="flex items-center justify-between">
-<span id="sidebarFooterTitle" class="font-bold"><i class="fa-solid fa-envelope-circle-check text-amber-300 mr-1"></i> Email & Supabase</span>
-<span class="w-2 h-2 rounded-full bg-emerald-400 animate-ping"></span>
+<span id="sidebarFooterTitle" class="font-bold"><i class="fa-solid fa-envelope-circle-check text-pink-200 mr-1"></i> Email & Supabase</span>
+<span class="w-2 h-2 rounded-full bg-pink-300 animate-ping"></span>
 </div>
-<p id="sidebarFooterDesc" class="text-emerald-100 text-[11px]">เชื่อมต่อ Supabase และส่งเกียรติบัตร PDF เข้าอีเมลอัตโนมัติ</p>
+<p id="sidebarFooterDesc" class="text-fuchsia-100 text-[11px]">เชื่อมต่อ Supabase และส่งเกียรติบัตร PDF เข้าอีเมลอัตโนมัติ</p>
 </div>
 </aside>
 
@@ -2492,9 +2484,9 @@ const t = { ...initialDatabase.SiteThemeSettings, ...db.SiteThemeSettings };
 document.documentElement.style.setProperty('--app-font', t.fontFamily);
 document.documentElement.style.setProperty('--app-font-scale', t.fontScale);
 document.documentElement.style.setProperty('--app-card-radius', t.cardRadius);
-document.documentElement.style.setProperty('--app-primary-btn', t.primaryActionColor || '#15803d');
-document.documentElement.style.setProperty('--app-sidebar-from', t.sidebarFromColor || '#14532d');
-document.documentElement.style.setProperty('--app-sidebar-to', t.sidebarToColor || '#16a34a');
+document.documentElement.style.setProperty('--app-primary-btn', t.primaryActionColor || '#db2777');
+document.documentElement.style.setProperty('--app-sidebar-from', t.sidebarFromColor || '#a21caf');
+document.documentElement.style.setProperty('--app-sidebar-to', t.sidebarToColor || '#7c3aed');
 
 const bodyRoot = document.getElementById('appBodyRoot');
 if (bodyRoot && !document.documentElement.classList.contains('dark')) {
@@ -2504,7 +2496,7 @@ bodyRoot.style.backgroundSize = 'cover';
 bodyRoot.style.backgroundAttachment = 'fixed';
 } else {
 bodyRoot.style.backgroundImage = '';
-bodyRoot.style.backgroundColor = t.appBgColor || '#f8fafc';
+bodyRoot.style.backgroundColor = t.appBgColor || '#fdf4ff';
 }
 if (t.appTextColor) bodyRoot.style.color = t.appTextColor;
 }
@@ -2524,7 +2516,7 @@ dynamicThemeTag = document.createElement('style');
 dynamicThemeTag.id = 'dynamicAdminThemeStyles';
 document.head.appendChild(dynamicThemeTag);
 }
-const pBtnCol = t.primaryActionColor || '#15803d';
+const pBtnCol = t.primaryActionColor || '#db2777';
 dynamicThemeTag.textContent = `
 html:not(.dark) .custom-card { background-color: ${t.cardBgColor || '#ffffff'} !important; }
 html:not(.dark) main .bg-blue-600,
@@ -2559,7 +2551,7 @@ const sbFooterTitle = document.getElementById('sidebarFooterTitle');
 if (sbFooterTitle) {
 sbFooterTitle.innerHTML = `<i class="fa-solid fa-envelope-circle-check text-sky-300 mr-1"></i> ${sanitizeHTML(t.sidebarFooterTitle || 'Email & Supabase')}`;
 }
-const accentColor = t.authBtnColor || '#15803d';
+const accentColor = t.authBtnColor || '#db2777';
 if (authScreen) authScreen.style.setProperty('--auth-accent', accentColor);
 const btnLogin = document.getElementById('btnLoginSubmit');
 if (btnLogin) {
@@ -2600,11 +2592,11 @@ navLogoIcon.className = `fa-solid ${t.navBrandLogoIcon || 'fa-capsules'}`;
 }
 }
 if (navLogoBox) {
-navLogoBox.style.background = `linear-gradient(135deg, ${t.sidebarFromColor || '#14532d'}, ${t.sidebarToColor || '#16a34a'})`;
+navLogoBox.style.background = `linear-gradient(135deg, ${t.sidebarFromColor || '#a21caf'}, ${t.sidebarToColor || '#7c3aed'})`;
 }
 const sbFooterBanner = document.getElementById('sidebarFooterBanner');
 if (sbFooterBanner) {
-sbFooterBanner.style.background = `linear-gradient(135deg, ${t.sidebarFromColor || '#14532d'}, ${t.sidebarToColor || '#16a34a'})`;
+sbFooterBanner.style.background = `linear-gradient(135deg, ${t.sidebarFromColor || '#a21caf'}, ${t.sidebarToColor || '#7c3aed'})`;
 }
 
 const forgotLink = document.getElementById('btnForgotPassLink');
@@ -2810,17 +2802,30 @@ LastLogin: getNowThai()
 };
 
 db.Users.push(newUser);
-saveDB();
-pushRecordToGoogleSheet('saveUser', newUser);
+await saveDB();
+const saveRes = await pushRecordToGoogleSheet('saveUser', newUser);
+if (!saveRes || saveRes.status !== 'success') {
+db.Users = db.Users.filter(u => u.UserID !== newUser.UserID);
+await saveDB();
+Swal.fire({
+icon: 'error',
+title: 'บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ',
+text: (saveRes && saveRes.message) ? saveRes.message : 'ไม่สามารถเชื่อมต่อ Supabase Cloud ได้ กรุณาตรวจสอบอินเทอร์เน็ตหรือการตั้งค่าตาราง users',
+confirmButtonColor: '#e11d48'
+});
+return;
+}
 
 Swal.fire({
 icon: 'success',
 title: 'ลงทะเบียนสำเร็จ!',
-text: `ยินดีต้อนรับคุณ ${name} (${prof}) บันทึกข้อมูลลง Supabase เรียบร้อย สามารถเข้าสู่ระบบได้ทันที`,
-confirmButtonColor: '#059669'
+text: `ยินดีต้อนรับคุณ ${name} (${prof}) ระบบกำลังเข้าสู่ระบบและเชื่อมต่อข้อมูลให้อัตโนมัติ...`,
+timer: 1800,
+showConfirmButton: false
 }).then(() => {
-document.getElementById('loginIdentity').value = email;
-switchAuthView('login');
+currentUser = newUser;
+sessionStorage.setItem('edulearn_hospital_session', JSON.stringify(newUser));
+launchPlatform();
 });
 });
 
@@ -3193,14 +3198,15 @@ if (btnPlaceholder) {
 btnPlaceholder.innerHTML = hasPermission('broadcastNotif') ? `<button type="button" onclick="showBroadcastNotifPrompt()" class="text-xs text-emerald-600 font-bold hover:underline"><i class="fa-solid fa-plus"></i> ส่งเตือน</button>` : '';
 }
 
-const isStudentUser = currentUser && currentUser.Role === 'Student';
+const isAdminUser = isAdmin();
 const gsSyncBtn = document.getElementById('gsSyncStatusBtn');
 if (gsSyncBtn) {
-gsSyncBtn.classList.toggle('hidden', isStudentUser);
+gsSyncBtn.classList.toggle('hidden', !isAdminUser);
+gsSyncBtn.classList.toggle('flex', isAdminUser);
 }
 const sbFooterBanner = document.getElementById('sidebarFooterBanner');
 if (sbFooterBanner) {
-sbFooterBanner.classList.toggle('hidden', isStudentUser);
+sbFooterBanner.classList.toggle('hidden', !isAdminUser);
 }
 
 updateMyEarnedCertBadge();
