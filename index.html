@@ -1641,14 +1641,23 @@ updateSyncStatusUI('Supabase Ready', 'emerald');
 function updateSyncStatusUI(text, colorTone) {
 const lbl = document.getElementById('gsSyncStatusText');
 const btn = document.getElementById('gsSyncStatusBtn');
-if (lbl) lbl.textContent = text;
+if (!isAdmin()) {
 if (btn) {
+btn.classList.add('hidden');
+btn.classList.remove('flex');
+}
+return;
+}
+if (btn) {
+btn.classList.remove('hidden');
+btn.classList.add('flex');
 btn.className = `flex items-center gap-1.5 text-[11px] font-semibold px-2.5 py-1.5 rounded-xl border transition ${
 colorTone === 'amber' ? 'bg-amber-50 text-amber-700 border-amber-200' :
 colorTone === 'slate' ? 'bg-slate-100 text-slate-600 border-slate-200' :
 'bg-emerald-50 dark:bg-slate-700 text-emerald-700 dark:text-emerald-300 border-emerald-200 dark:border-slate-600'
 }`;
 }
+if (lbl) lbl.textContent = text;
 }
 
 function isAdmin() {
@@ -2810,7 +2819,7 @@ await saveDB();
 Swal.fire({
 icon: 'error',
 title: 'บันทึกข้อมูลลงฐานข้อมูลไม่สำเร็จ',
-text: (saveRes && saveRes.message) ? saveRes.message : 'ไม่สามารถเชื่อมต่อ Supabase Cloud ได้ กรุณาตรวจสอบอินเทอร์เน็ตหรือการตั้งค่าตาราง users',
+text: (saveRes && saveRes.message) ? saveRes.message : 'ไม่สามารถเชื่อมต่อฐานข้อมูลได้ กรุณาตรวจสอบอินเทอร์เน็ตแล้วลองใหม่อีกครั้ง',
 confirmButtonColor: '#e11d48'
 });
 return;
