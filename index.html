@@ -366,7 +366,7 @@ color: #ffffff !important;
 <i id="darkModeIcon" class="fa-solid fa-moon"></i>
 </button>
 
-<button onclick="forceSyncAndClearDeviceCache()" id="btnClearCacheTop" class="w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 flex items-center justify-center text-amber-600 dark:text-amber-300 hover:scale-105 transition" title="ล้างแคชเก่าในเครื่องและซิงก์ข้อมูลล่าสุด">
+<button onclick="forceSyncAndClearDeviceCache()" id="btnClearCacheTop" class="hidden w-9 h-9 rounded-xl bg-slate-100 dark:bg-slate-700 items-center justify-center text-amber-600 dark:text-amber-300 hover:scale-105 transition" title="ล้างแคชเก่าในเครื่องและซิงก์ข้อมูลล่าสุด">
 <i class="fa-solid fa-broom"></i>
 </button>
 
@@ -1923,6 +1923,7 @@ return { restored: 0, missing: 0, error: err };
 })();
 
 async function forceSyncAndClearDeviceCache() {
+if (!isAdmin()) return;
 Swal.fire({
 title: 'กำลังล้างแคชเก่าและซิงก์ข้อมูลล่าสุด...',
 text: 'ดึงข้อมูลทั้งหมดจาก Supabase Cloud',
@@ -3212,6 +3213,11 @@ const gsSyncBtn = document.getElementById('gsSyncStatusBtn');
 if (gsSyncBtn) {
 gsSyncBtn.classList.toggle('hidden', !isAdminUser);
 gsSyncBtn.classList.toggle('flex', isAdminUser);
+}
+const clearCacheBtn = document.getElementById('btnClearCacheTop');
+if (clearCacheBtn) {
+clearCacheBtn.classList.toggle('hidden', !isAdminUser);
+clearCacheBtn.classList.toggle('flex', isAdminUser);
 }
 const sbFooterBanner = document.getElementById('sidebarFooterBanner');
 if (sbFooterBanner) {
